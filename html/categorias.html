@@ -1,48 +1,133 @@
 <!DOCTYPE html>
-<html lang="PT-BR">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
     <title>Categorias - Receitalha</title>
+    <link rel="stylesheet" href="../css/style.css">
 </head>
-
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-custom py-2">
-        <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
+    <!-- CABEÇALHO (Header) -->
+    <header class="header">
+        <div class="header-container">
+            <button class="menu-icon" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
 
-            <div class="d-flex align-items-center gap-3">
-                <button class="navbar-toggler border-0 shadow-none p-0" type="button">
-                    <i class="fas fa-bars fs-4 text-secondary"></i>
-                </button>
-                <a class="navbar-brand m-0" href="home.html">
-                    <img src="../imagens/receitalha_logo.png" alt="Receitalha" height="45">
-                </a>
+            <a href="home.html" class="logo">
+                <img src="../imagens/logo.png" alt="Receitalha" style="height: 40px;"> 
+            </a>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Pesquise aqui...">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </div>
 
-            <div class="barra-pesquisa d-none d-md-flex align-items-center">
-                <input type="text" placeholder="Pesquise aqui..." class="flex-grow-1">
-                <i class="fas fa-search text-muted"></i>
-            </div>
-
-            <div class="d-flex align-items-center">
-                <a href="login.html" class="btn btn-entrar text-decoration-none">
-                    Entrar <i class="far fa-user-circle fs-5"></i>
-                </a>
-            </div>
+            <button class="btn-entrar">
+                Entrar
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </button>
         </div>
-    </nav>
+    </header>
 
-    <div class="faixa-vinho"></div>
+    <main>
+        <section class="page-title-container">
+            <div class="container">
+                <h1 class="page-title">O QUE VAMOS COMER?</h1>
+            </div>
+        </section>
 
+        <section class="categories-section container">
+            <p class="subtitle">Escolha uma categoria e descubra sabores clássicos da cozinha italiana</p>
+            
+            <div class="categories-grid">
+                <a href="#" class="category-card">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 22h20L12 2z"></path><path d="M12 6v2"></path><path d="M9 12v2"></path><path d="M15 14v2"></path></svg>
+                    <span>PIZZAS</span>
+                </a>
+                <a href="#" class="category-card">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2c-3.3 0-6 2.7-6 6 0 3.3 6 14 6 14s6-10.7 6-14c0-3.3-2.7-6-6-6z"></path><path d="M12 8v8"></path></svg>
+                    <span>ENTRADAS</span>
+                </a>
+                <a href="#" class="category-card">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 14h16"></path><path d="M4 18h16"></path><path d="M2 14c0-4 4-8 10-8s10 4 10 8"></path></svg>
+                    <span>MASSAS</span>
+                </a>
+                <a href="#" class="category-card">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12h20"></path><path d="M4 12v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"></path><path d="M12 2v10"></path><path d="M8 2v4"></path><path d="M16 2v4"></path></svg>
+                    <span>PRATOS PRINCIPAIS</span>
+                </a>
+                <a href="#" class="category-card">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"></path><path d="M2 12h20"></path><path d="M12 2v10"></path><path d="M8 6c2-2 6-2 8 0"></path></svg>
+                    <span>SOBREMESSAS</span>
+                </a>
+            </div>
+        </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <section class="choose-section container">
+            <div class="choose-header">
+                <div>
+                    <h3 class="mini-title">ENCONTRE O SEU JEITO</h3>
+                    <h2 class="main-title">Como você quer escolher?</h2>
+                    <p class="desc">Filtre de acordo com o seu tempo, porções e dificuldade e encontre o prato perfeito pra você</p>
+                </div>
+                <div class="decorative-text">
+                    <span style="font-family: cursive; font-size: 24px; color: #6B2E3E; transform: rotate(-10deg); display: inline-block;">La vita è più buona<br>con buona cucina!</span>
+                </div>
+            </div>
+
+            <div class="filters-grid">
+                <div class="filter-card">
+                    <div class="filter-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#24522D" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    </div>
+                    <div class="filter-content">
+                        <h4>Por Tempo</h4>
+                        <p>Encontre receitas q cabem na sua rotina</p>
+                        <div class="filter-tags">
+                            <span>-20 min</span>
+                            <span class="active">20 - 40 min</span>
+                            <span>40 min +</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-card">
+                    <div class="filter-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#24522D" stroke-width="2"><path d="M4 14h16"></path><path d="M4 18h16"></path><path d="M2 14c0-4 4-8 10-8s10 4 10 8"></path></svg>
+                    </div>
+                    <div class="filter-content">
+                        <h4>Por Porções</h4>
+                        <p>Quantas pessoas vão comer?</p>
+                        <div class="filter-tags">
+                            <span class="active">2 Porções</span>
+                            <span>2 - 6 Porções</span>
+                            <span>6+ Porções</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-card">
+                    <div class="filter-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#24522D" stroke-width="2"><path d="M6 18V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12"></path><path d="M4 18h16"></path><path d="M9 10h6"></path><path d="M9 14h6"></path></svg>
+                    </div>
+                    <div class="filter-content">
+                        <h4>Dificuldade</h4>
+                        <p>Qual o seu nível de preparo?</p>
+                        <div class="filter-tags">
+                            <span>Fácil</span>
+                            <span>Intermediário</span>
+                            <span class="active">Difícil</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container" style="text-align: center; margin-bottom: 60px;">
+            <a href="home.html" class="btn-home">Voltar para a Home</a>
+        </div>
+    </main>
 </body>
-
 </html>
