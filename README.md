@@ -16,12 +16,11 @@ Site de receitas italianas desenvolvido para a disciplina **Ferramentas Web e UX
 
 ```
 ├── index.html            → Home (precisa estar na raiz para o GitHub Pages)
-├── html/
-│   ├── categorias.html
-│   ├── receita1.html     → Bruschetta italiana
-│   ├── login.html
-│   ├── registrar.html
-│   └── contato.html
+├── categorias.html
+├── receita1.html         → Bruschetta italiana
+├── login.html
+├── registrar.html
+├── contato.html
 ├── css/
 │   ├── style.css         → global: variáveis, header, menu lateral, footer, botões
 │   ├── categorias.css    → só da página de categorias
@@ -33,7 +32,7 @@ Site de receitas italianas desenvolvido para a disciplina **Ferramentas Web e UX
 
 ## Padrões do projeto
 
-- **Header, menu lateral e footer** são iguais em todas as páginas: copie de uma página pronta (ex.: `html/categorias.html`).
+- **Header, menu lateral e footer** são iguais em todas as páginas: copie de uma página pronta (ex.: `categorias.html`).
 - Cada página carrega `css/style.css` + o CSS específico dela.
 - Use as **variáveis de cor** do `style.css` (`var(--vinho)`, `var(--verde)`, `var(--creme)`...) em vez de escrever as cores direto.
 - Imagens: prefira `.jpg` com até ~300 KB para o site carregar rápido.
@@ -45,13 +44,13 @@ Site de receitas italianas desenvolvido para a disciplina **Ferramentas Web e UX
 |---|---|---|
 | Home | `index.html` | em construção |
 | Menu lateral | (em todas as páginas) | ✅ |
-| Categorias | `html/categorias.html` | ✅ |
-| Receita 1: Bruschetta | `html/receita1.html` | ✅ |
-| Receita 2: Lasanha | `html/receita2.html` | a fazer |
-| Receita 3: Tiramisù | `html/receita3.html` | a fazer |
-| Login | `html/login.html` | em construção |
-| Registrar | `html/registrar.html` | em construção |
-| Contato | `html/contato.html` | em construção |
+| Categorias | `categorias.html` | ✅ |
+| Receita 1: Bruschetta | `receita1.html` | ✅ |
+| Receita 2: Lasanha | `receita2.html` | a fazer |
+| Receita 3: Tiramisù | `receita3.html` | a fazer |
+| Login | `login.html` | em construção |
+| Registrar | `registrar.html` | em construção |
+| Contato | `contato.html` | em construção |
 
 ## Como rodar
 
