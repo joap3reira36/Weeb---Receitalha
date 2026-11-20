@@ -1,0 +1,260 @@
+/* =========================================================
+   PÁGINAS DE RECEITA (html/receita1.html, receita2, receita3)
+   Todas as receitas usam este mesmo modelo.
+   Depende de css/style.css (variáveis e componentes).
+   ========================================================= */
+
+.receita {
+    max-width: 1000px;
+    margin: 16px auto 0;
+    padding: 28px 38px 35px;
+    background-color: var(--creme);
+    border-radius: var(--raio-grande);
+}
+
+/* ---------- Caminho (breadcrumb) ---------- */
+.breadcrumb ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--texto-secundario);
+    margin-bottom: 22px;
+}
+
+.breadcrumb li + li::before {
+    content: "/";
+    margin-right: 6px;
+}
+
+.breadcrumb a {
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumb [aria-current="page"] {
+    color: var(--vinho);
+    font-weight: 600;
+}
+
+/* ---------- Foto + resumo ---------- */
+.receita__apresentacao {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 45px;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.receita__foto img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.receita__resumo {
+    background-color: var(--branco);
+    padding: 26px 30px;
+    border-radius: 18px;
+}
+
+.receita__tag {
+    display: inline-block;
+    background-color: var(--vinho-claro);
+    color: var(--vinho);
+    padding: 6px 14px;
+    border-radius: var(--raio-pilula);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.receita__resumo h1 {
+    color: var(--verde);
+    font-size: 35px;
+    margin: 12px 0 8px;
+}
+
+.receita__descricao {
+    font-size: 14px;
+    color: var(--texto-secundario);
+}
+
+.receita__detalhes {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.receita__detalhes div {
+    background-color: var(--cinza-claro);
+    border-radius: var(--raio);
+    padding: 8px 13px;
+    min-width: 90px;
+}
+
+.receita__detalhes dt {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--vinho);
+}
+
+.receita__detalhes dd {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.receita__botoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.receita__botoes .btn {
+    font-size: 12px;
+    padding: 9px 18px;
+}
+
+/* ---------- Cards: ingredientes e preparo ---------- */
+.receita__informacoes {
+    display: grid;
+    grid-template-columns: 0.9fr 1.3fr;
+    gap: 25px;
+}
+
+.receita-card {
+    background-color: var(--branco);
+    border-radius: 18px;
+    padding: 22px 28px;
+}
+
+.receita-card__titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid #EEEEEE;
+    padding-bottom: 12px;
+    margin-bottom: 10px;
+}
+
+.receita-card__titulo h2 {
+    font-size: 21px;
+    color: var(--verde);
+}
+
+.receita-card__selo {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--vinho);
+    white-space: nowrap;
+}
+
+.receita-card__selo--alerta {
+    background-color: var(--vinho-claro);
+    padding: 4px 10px;
+    border-radius: var(--raio-pilula);
+}
+
+/* Ingredientes */
+.ingredientes {
+    list-style: none;
+}
+
+.ingredientes li {
+    position: relative;
+    font-size: 13px;
+    margin: 14px 0;
+    padding-left: 22px;
+}
+
+.ingredientes li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 6px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--vinho);
+}
+
+/* Modo de preparo */
+.preparo {
+    list-style: none;
+    counter-reset: etapa;
+}
+
+.preparo li {
+    counter-increment: etapa;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 13px 0;
+}
+
+/* Número da etapa gerado pelo CSS (1, 2, 3...) */
+.preparo li::before {
+    content: counter(etapa);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background-color: var(--verde);
+    color: var(--branco);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Última etapa fica vinho, como no Figma */
+.preparo li:last-child::before {
+    background-color: var(--vinho);
+}
+
+.preparo strong {
+    font-size: 13px;
+}
+
+.preparo p {
+    font-size: 12px;
+    color: var(--texto-secundario);
+}
+
+/* ---------- Responsividade ---------- */
+@media (max-width: 768px) {
+    .receita {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    .receita__apresentacao,
+    .receita__informacoes {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .receita__foto img {
+        height: 230px;
+    }
+
+    .receita__resumo {
+        padding: 20px;
+    }
+
+    .receita__resumo h1 {
+        font-size: 27px;
+    }
+
+    .receita__detalhes,
+    .receita__botoes {
+        flex-wrap: wrap;
+    }
+}

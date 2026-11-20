@@ -3,166 +3,139 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bruschetta Italiana - Receitalha</title>
+    <title>Bruschetta italiana - Receitalha</title>
+
+    <!-- Fontes: Montserrat (títulos), Inter (textos) e Dancing Script (frases manuscritas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS global (header, menu, footer, botões) + CSS da página -->
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/receita.css">
+
+    <!-- JS global (menu lateral etc.). "defer" executa depois do HTML carregar -->
+    <script src="../js/index.js" defer></script>
 </head>
+<body>
 
-<body class="pagina-receita">
+    <!-- ===== HEADER (igual em todas as páginas) ===== -->
+    <header class="site-header">
+        <div class="site-header__barra">
+            <button class="btn-menu" type="button" aria-label="Abrir menu" aria-controls="menu-lateral" aria-expanded="false">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
 
-    <!-- CABEÇALHO -->
-    <header class="receita-header">
+            <div class="site-header__centro">
+                <a href="../index.html" class="site-header__logo">
+                    <img src="../imagens/receitalha_logo.png" alt="Receitalha - página inicial">
+                </a>
 
-        <a href="home.html" class="menu-icon">☰</a>
+                <form class="busca" role="search" action="#">
+                    <label for="busca" class="sr-only">Pesquisar receitas</label>
+                    <input type="search" id="busca" name="q" placeholder="Pesquise aqui...">
+                    <button type="submit" aria-label="Pesquisar">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </button>
+                </form>
+            </div>
 
-        <a href="home.html" class="logo-receitalha">
-            <img src="../imagens/receitalha_logo.png" alt="Receitalha">
-        </a>
-
-        <div class="barra-pesquisa">
-            <input type="text" placeholder="Pesquise aqui...">
-            <span>⌕</span>
+            <a href="login.html" class="btn-entrar">
+                <span class="btn-entrar__texto">Entrar</span>
+                <span class="btn-entrar__icone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+            </a>
         </div>
-
-        <a href="login.html" class="botao-entrar">
-            Entrar
-        </a>
-
     </header>
 
-    <!-- BARRA DECORATIVA -->
-    <div class="faixa-receita"></div>
-
-    <!-- CONTEÚDO PRINCIPAL -->
-    <main class="receita-container">
-
-        <!-- CAMINHO DA PÁGINA -->
-        <div class="caminho-receita">
-            <a href="home.html">Início</a> /
-            <a href="categorias.html">Entradas</a> /
-            <strong>Bruschetta italiana</strong>
+    <!-- ===== MENU LATERAL (abre pelo botão ☰, controlado em js/index.js) ===== -->
+    <div class="menu-fundo" data-fechar-menu></div>
+    <nav class="menu-lateral" id="menu-lateral" aria-label="Menu principal">
+        <div class="menu-lateral__topo">
+            <span>Receitalha</span>
+            <button class="menu-lateral__fechar" type="button" aria-label="Fechar menu" data-fechar-menu>&times;</button>
         </div>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="categorias.html">Categorias</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><a href="login.html">Entrar</a></li>
+        </ul>
+    </nav>
 
-        <!-- FOTO E INFORMAÇÕES DA RECEITA -->
-        <section class="receita-apresentacao">
+    <main>
+        <article class="receita">
 
-            <div class="receita-foto">
-                <!-- CAMINHO CORRIGIDO AQUI (tudo minúsculo) -->
-                <img src="../imagens/bruschetta_italiana.png"
-               alt="Bruschetta italiana com tomate e manjericão">
-            </div>
+            <!-- Caminho da página -->
+            <nav class="breadcrumb" aria-label="Você está em">
+                <ol>
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="categorias.html">Entradas</a></li>
+                    <li aria-current="page">Bruschetta italiana</li>
+                </ol>
+            </nav>
 
-            <div class="receita-resumo">
-
-                <span class="receita-categoria">ENTRADA ITALIANA</span>
-
-                <h1>Bruschetta italiana</h1>
-
-                <p>
-                    Pão crocante, tomates frescos e manjericão:
-                    uma entrada simples, aromática e cheia de sabor.
-                </p>
-
-                <!-- INFORMAÇÕES -->
-                <div class="receita-detalhes">
-
-                    <div class="detalhe-item">
-                        <small>TEMPO</small>
-                        <strong>25 min</strong>
-                    </div>
-
-                    <div class="detalhe-item">
-                        <small>NÍVEL</small>
-                        <strong>Fácil</strong>
-                    </div>
-
-                    <div class="detalhe-item">
-                        <small>RENDE</small>
-                        <strong>4 porções</strong>
-                    </div>
-
+            <!-- Foto e resumo -->
+            <section class="receita__apresentacao">
+                <div class="receita__foto">
+                    <img src="../imagens/bruschetta_italiana.jpg" alt="Fatias de bruschetta com tomate e manjericão">
                 </div>
 
-                <!-- BOTÕES -->
-                <div class="receita-botoes">
-                    <button class="botao-salvar">♡ Salvar receita</button>
-                    <button class="botao-compartilhar">Compartilhar</button>
-                </div>
+                <div class="receita__resumo">
+                    <span class="receita__tag">ENTRADA ITALIANA</span>
+                    <h1>Bruschetta italiana</h1>
+                    <p class="receita__descricao">Pão crocante, tomates frescos e manjericão: uma entrada simples, aromática e cheia de sabor.</p>
 
-            </div>
+                    <dl class="receita__detalhes">
+                        <div><dt>TEMPO</dt><dd>25 min</dd></div>
+                        <div><dt>NÍVEL</dt><dd>Fácil</dd></div>
+                        <div><dt>RENDE</dt><dd>4 porções</dd></div>
+                    </dl>
 
-        </section>
-
-        <!-- INGREDIENTES E MODO DE PREPARO -->
-        <section class="receita-informacoes">
-
-            <!-- INGREDIENTES -->
-            <div class="receita-card ingredientes-card">
-
-                <div class="receita-card-titulo">
-                    <h2>Ingredientes</h2>
-                    <span>4 PORÇÕES</span>
-                </div>
-
-                <ul class="lista-ingredientes">
-                    <li>1 baguete italiana fatiada</li>
-                    <li>3 tomates italianos maduros</li>
-                    <li>1 dente de alho</li>
-                    <li>Folhas de manjericão fresco</li>
-                    <li>3 colheres de azeite extravirgem</li>
-                    <li>Sal e pimenta-do-reino a gosto</li>
-                </ul>
-
-            </div>
-
-            <!-- MODO DE PREPARO -->
-            <div class="receita-card preparo-card">
-
-                <div class="receita-card-titulo">
-                    <h2>Modo de preparo</h2>
-                    <span class="aviso-gluten">CONTÉM GLÚTEN</span>
-                </div>
-
-                <div class="preparo-etapa">
-                    <span class="etapa-numero">1</span>
-                    <div class="etapa-texto">
-                        <strong>Prepare os tomates</strong>
-                        <p>Corte em cubos e tempere com azeite, sal e pimenta.</p>
+                    <div class="receita__botoes">
+                        <button type="button" class="btn btn-verde">&#9825; Salvar receita</button>
+                        <button type="button" class="btn btn-contorno">Compartilhar</button>
                     </div>
                 </div>
+            </section>
 
-                <div class="preparo-etapa">
-                    <span class="etapa-numero">2</span>
-                    <div class="etapa-texto">
-                        <strong>Doure o pão</strong>
-                        <p>Leve as fatias ao forno até ficarem crocantes.</p>
+            <!-- Ingredientes e modo de preparo -->
+            <section class="receita__informacoes">
+                <div class="receita-card">
+                    <div class="receita-card__titulo">
+                        <h2>Ingredientes</h2>
+                        <span class="receita-card__selo">4 PORÇÕES</span>
                     </div>
+                    <ul class="ingredientes">
+                        <li>1 baguete italiana fatiada</li>
+                        <li>3 tomates italianos maduros</li>
+                        <li>1 dente de alho</li>
+                        <li>Folhas de manjericão fresco</li>
+                        <li>3 colheres de azeite extravirgem</li>
+                        <li>Sal e pimenta-do-reino a gosto</li>
+                    </ul>
                 </div>
 
-                <div class="preparo-etapa">
-                    <span class="etapa-numero">3</span>
-                    <div class="etapa-texto">
-                        <strong>Perfume com alho</strong>
-                        <p>Esfregue o dente de alho nas fatias ainda quentes.</p>
+                <div class="receita-card">
+                    <div class="receita-card__titulo">
+                        <h2>Modo de preparo</h2>
+                        <span class="receita-card__selo receita-card__selo--alerta">CONTÉM GLÚTEN</span>
                     </div>
+                    <!-- Os números (1, 2, 3, 4) são gerados pelo CSS -->
+                    <ol class="preparo">
+                        <li><div><strong>Prepare os tomates</strong><p>Corte em cubos e tempere com azeite, sal e pimenta.</p></div></li>
+                        <li><div><strong>Doure o pão</strong><p>Leve as fatias ao forno até ficarem crocantes.</p></div></li>
+                        <li><div><strong>Perfume com alho</strong><p>Esfregue o dente de alho nas fatias ainda quentes.</p></div></li>
+                        <li><div><strong>Monte e sirva</strong><p>Cubra com os tomates, finalize com manjericão e sirva.</p></div></li>
+                    </ol>
                 </div>
+            </section>
 
-                <div class="preparo-etapa">
-                    <span class="etapa-numero etapa-final">4</span>
-                    <div class="etapa-texto">
-                        <strong>Monte e sirva</strong>
-                        <p>Cubra com os tomates, finalize com manjericão e sirva.</p>
-                    </div>
-                </div>
-
-            </div>
-
-        </section>
-
+        </article>
     </main>
 
-    <!-- RODAPÉ -->
-    <footer class="receita-footer">
-        Receitalha · Projeto acadêmico de Ferramentas Web e UX
+    <!-- ===== FOOTER (igual em todas as páginas) ===== -->
+    <footer class="site-footer">
+        <p>Receitalha &middot; Projeto acadêmico de Ferramentas Web e UX</p>
     </footer>
 
 </body>

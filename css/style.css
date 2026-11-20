@@ -1,684 +1,431 @@
-/* =========================================
-    RESET E VARIÁVEIS GLOBAIS
-   ========================================= */
-* {
+/* =========================================================
+   RECEITALHA — ESTILO GLOBAL
+   Usado por TODAS as páginas.
+   Aqui ficam: variáveis, reset, header, menu lateral,
+   footer, botões e utilitários.
+   Estilos específicos de cada página ficam em
+   css/<pagina>.css (ex.: categorias.css, receita.css).
+   ========================================================= */
+
+/* ---------- 1. VARIÁVEIS (cores, fontes, medidas) ---------- */
+:root {
+    /* Cores da marca (tiradas do Figma) */
+    --vinho: #6B2E3E;
+    --vinho-escuro: #633B48;
+    --vinho-claro: #F1EBED;
+    --verde: #24522D;
+    --verde-hover: #1A3D21;
+    --creme: #FFF8ED;
+    --creme-escuro: #E8DFC9;
+    --cinza-header: #D9D9D9;
+    --cinza-busca: #ECE7EE;
+    --cinza-claro: #F5F5F5;
+    --borda: #EAEAEA;
+    --texto: #202020;
+    --texto-secundario: #5F5A56;
+    --branco: #FFFFFF;
+
+    /* Fontes (carregadas do Google Fonts no <head> de cada página) */
+    --fonte-titulo: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+    --fonte-texto: 'Inter', 'Segoe UI', Arial, sans-serif;
+    --fonte-manuscrita: 'Dancing Script', cursive;
+
+    /* Medidas */
+    --largura-max: 1200px;
+    --raio: 12px;
+    --raio-grande: 20px;
+    --raio-pilula: 999px;
+    --sombra: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- 2. RESET E BASE ---------- */
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-:root {
-    --vinho-primario: #6B2E3E;
-    --vinho-categorias: #633B48;
-    --verde-escuro: #24522D;
-    --verde-claro: #2F5D36;
-    --fundo-creme: #FFF8ED;
-    --fundo-cinza: #F5F5F5;
-    --texto-principal: #202020;
-    --texto-secundario: #5F5A56;
-    --branco: #FFFFFF;
-    
-    /* Fontes configuradas para buscar do sistema */
-    --font-montserrat: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    --font-inter: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: var(--font-inter);
+    font-family: var(--fonte-texto);
+    color: var(--texto);
     background-color: var(--branco);
-    color: var(--texto-principal);
-}
-
-.container {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-/* =========================================
-    HEADER (PÁGINA DE CATEGORIAS)
-   ========================================= */
-.header {
-    border-bottom: 1px solid #E0E0E0;
-    padding: 15px 0;
-    background-color: var(--branco);
-}
-
-.header-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-.menu-icon {
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--texto-principal);
-    text-decoration: none;
-    font-size: 24px;
-}
-
-.logo img {
-    height: 40px;
-}
-
-.search-bar {
-    display: flex;
-    align-items: center;
-    background-color: var(--fundo-cinza);
-    border-radius: 20px;
-    padding: 8px 16px;
-    width: 50%;
-}
-
-.search-bar input {
-    border: none;
-    background: transparent;
-    outline: none;
-    width: 100%;
-    font-family: var(--font-inter);
-    font-size: 14px;
-}
-
-.search-icon {
-    color: #888;
-}
-
-.btn-entrar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background-color: var(--verde-escuro);
-    color: var(--branco);
-    border: none;
-    padding: 8px 20px;
-    border-radius: 20px;
-    font-family: var(--font-inter);
-    font-weight: 600;
-    font-size: 14px;
-    cursor: pointer;
-    text-decoration: none;
-    transition: background 0.3s;
-}
-
-.btn-entrar:hover {
-    background-color: #1a3d21;
-}
-
-/* =========================================
-    TÍTULO DA PÁGINA DE CATEGORIAS (VINHO)
-   ========================================= */
-.page-title-container {
-    background-color: var(--vinho-categorias);
-    padding: 20px 0;
-    text-align: center;
-    margin-top: 20px;
-}
-
-.page-title {
-    color: var(--branco);
-    font-family: var(--font-montserrat);
-    font-weight: 600;
-    font-size: 32px;
-    letter-spacing: 1px;
-}
-
-/* =========================================
-    SEÇÃO DE CATEGORIAS (BOTÕES)
-   ========================================= */
-.categories-section {
-    margin-top: 30px;
-    text-align: center;
-}
-
-.subtitle {
-    color: var(--texto-secundario);
-    font-size: 16px;
-    margin-bottom: 30px;
-}
-
-.categories-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 20px;
-    justify-items: center;
-}
-
-.category-card {
+    line-height: 1.5;
+    /* Faz o footer ficar sempre no fim da página */
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--vinho-categorias);
-    color: var(--branco);
-    width: 100%;
-    max-width: 200px;
-    height: 120px;
-    border-radius: 12px;
-    text-decoration: none;
-    transition: transform 0.2s, background 0.2s;
-    gap: 10px;
 }
 
-.category-card:hover {
-    transform: translateY(-5px);
-    background-color: var(--vinho-primario);
+main {
+    flex: 1;
 }
 
-.category-card span {
-    font-family: var(--font-montserrat);
-    font-weight: 600;
-    font-size: 14px;
-}
-
-/* =========================================
-    SEÇÃO ESCOLHER (FILTROS)
-   ========================================= */
-.choose-section {
-    margin-top: 60px;
-}
-
-.choose-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-}
-
-.mini-title {
-    color: var(--texto-principal);
-    font-family: var(--font-inter);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-}
-
-.main-title {
-    font-family: var(--font-montserrat);
-    font-size: 42.67px; 
-    color: var(--texto-principal);
-    margin-bottom: 10px;
-}
-
-.desc {
-    color: var(--texto-secundario);
-    font-size: 16px;
-    max-width: 500px;
-}
-
-.filters-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-    margin-bottom: 60px;
-}
-
-.filter-card {
-    background-color: var(--branco);
-    border: 1px solid #EAEAEA;
-    border-radius: 12px;
-    padding: 20px;
-    display: flex;
-    gap: 15px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-}
-
-.filter-icon {
-    flex-shrink: 0;
-    display: flex;
-    align-items: flex-start;
-    padding-top: 5px;
-}
-
-.filter-content h4 {
-    font-family: var(--font-montserrat);
-    font-size: 20px;
-    color: var(--texto-principal);
-    margin-bottom: 5px;
-}
-
-.filter-content p {
-    font-size: 14px;
-    color: var(--texto-secundario);
-    margin-bottom: 15px;
-}
-
-.filter-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.filter-tags span {
-    background-color: var(--fundo-creme);
-    color: var(--texto-secundario);
-    font-size: 12px;
-    font-weight: 500;
-    padding: 6px 12px;
-    border-radius: 20px;
-    cursor: pointer;
-    transition: all 0.2s;
-    border: 1px solid transparent;
-}
-
-.filter-tags span:hover,
-.filter-tags span.active {
-    background-color: #E8DFC9;
-    color: var(--texto-principal);
-    border-color: #D4C5A7;
-}
-
-/* =========================================
-    BOTÃO HOME (CATEGORIAS)
-   ========================================= */
-.btn-home {
-    display: inline-block;
-    background-color: var(--vinho-categorias);
-    color: var(--branco);
-    padding: 12px 30px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-family: var(--font-inter);
-    font-weight: 600;
-    transition: background 0.3s;
-}
-
-.btn-home:hover {
-    background-color: var(--vinho-primario);
-}
-
-
-/* =========================================
-    PÁGINA DE RECEITA - RECEITALHA
-   ========================================= */
-
-.pagina-receita {
-    font-family: var(--font-inter);
-    background-color: var(--branco);
-    color: var(--texto-principal);
-}
-
-/* CABEÇALHO DA RECEITA */
-
-.receita-header {
-    min-height: 65px;
-    background-color: #E6E2EB;
-    display: flex;
-    align-items: center;
-    justify-content: space-between; /* Mudado de space-around para space-between para alinhar melhor as pontas */
-    padding: 10px 25px;
-    gap: 20px;
-}
-
-.receita-header .menu-icon {
-    color: var(--texto-principal);
-    text-decoration: none;
-    font-size: 22px;
-    border: none;
-}
-
-.logo-receitalha {
-    display: flex;
-    align-items: center;
-}
-
-.logo-receitalha img {
-    height: 42px;
-    width: auto;
-    object-fit: contain;
-}
-
-.barra-pesquisa {
-    display: flex;
-    align-items: center;
-    background-color: #F5F1F8;
-    border-radius: 20px;
-    padding: 8px 16px;
-    width: 45%;
-}
-
-.barra-pesquisa input {
-    border: none;
-    background: transparent;
-    outline: none;
-    width: 100%;
-    font-family: var(--font-inter);
-    font-size: 14px;
-}
-
-.barra-pesquisa span {
-    color: #888;
-    font-size: 20px;
-}
-
-.botao-entrar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--verde-escuro);
-    color: var(--branco);
-    text-decoration: none;
-    padding: 10px 30px;
-    border-radius: 20px;
-    font-family: var(--font-inter);
-    font-weight: 600;
-    font-size: 14px;
-    transition: background 0.3s;
-}
-
-.botao-entrar:hover {
-    background-color: #1A3D21;
-}
-
-/* FAIXA VINHO */
-
-.faixa-receita {
-    height: 26px;
-    background-color: var(--vinho-categorias);
-}
-
-/* CONTAINER PRINCIPAL */
-
-.receita-container {
-    max-width: 1000px;
-    margin: 16px auto;
-    padding: 28px 38px 35px;
-    background-color: var(--fundo-creme);
-    border-radius: 20px;
-}
-
-/* CAMINHO DA PÁGINA */
-
-.caminho-receita {
-    font-size: 12px;
-    color: var(--texto-secundario);
-    margin-bottom: 22px;
-}
-
-.caminho-receita a {
-    text-decoration: none;
-    color: var(--texto-secundario);
-}
-
-.caminho-receita strong {
-    color: var(--vinho-primario);
-}
-
-/* FOTO E RESUMO */
-
-.receita-apresentacao {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 45px;
-    align-items: center;
-    margin-bottom: 25px;
-}
-
-.receita-foto img {
+img {
+    max-width: 100%;
     display: block;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--fonte-titulo);
+    line-height: 1.2;
+}
+
+/* ---------- 3. UTILITÁRIOS ---------- */
+.container {
     width: 100%;
-    height: 240px;
-    object-fit: cover;
-    object-position: center; /* Garante que o centro da imagem apareça */
-    border-radius: 18px;
+    max-width: var(--largura-max);
+    margin: 0 auto;
+    padding: 0 20px;
 }
 
-.receita-resumo {
-    background-color: var(--branco);
-    padding: 26px 30px;
-    border-radius: 18px;
-}
-
-.receita-categoria {
-    display: inline-block;
-    background-color: #F1EBED;
-    color: var(--vinho-primario);
-    padding: 7px 16px;
-    border-radius: 20px;
-    font-size: 10px;
-    font-weight: 600;
-}
-
-.receita-resumo h1 {
-    color: var(--verde-escuro);
-    font-family: var(--font-montserrat);
-    font-size: 35px;
-    margin: 12px 0 8px;
-}
-
-.receita-resumo > p {
-    font-size: 14px;
-    color: var(--texto-secundario);
-    line-height: 1.5;
-}
-
-/* TEMPO, NÍVEL E PORÇÕES */
-    
-.receita-detalhes {
-    display: flex;
-    gap: 10px;
-    margin-top: 16px;
-}
-
-.detalhe-item {
-    background-color: var(--fundo-cinza);
-    border-radius: 12px;
-    padding: 10px 13px;
-    min-width: 90px;
-}
-
-.detalhe-item small {
-    display: block;
-    font-size: 9px;
-    color: var(--vinho-primario);
-    font-weight: 600;
-    margin-bottom: 4px;
-}
-
-.detalhe-item strong {
-    font-size: 12px;
-    color: var(--texto-principal);
-}
-
-/* BOTÕES */
-
-.receita-botoes {
-    display: flex;
-    gap: 10px;
-    margin-top: 12px;
-}
-
-.receita-botoes button {
-    padding: 10px 18px;
-    border-radius: 9px;
-    cursor: pointer;
-    font-family: var(--font-inter);
-    font-size: 12px;
-    transition: 0.3s;
-}
-
-.botao-salvar {
-    background-color: var(--verde-escuro);
-    color: var(--branco);
-    border: none;
-}
-
-.botao-salvar:hover {
-    background-color: #1A3D21;
-}
-
-.botao-compartilhar {
-    background-color: var(--branco);
-    color: var(--vinho-primario);
-    border: 1px solid var(--vinho-primario);
-}
-
-.botao-compartilhar:hover {
-    background-color: var(--fundo-creme);
-}
-
-/* CARDS DE INGREDIENTES E PREPARO */
-
-.receita-informacoes {
-    display: grid;
-    grid-template-columns: 0.9fr 1.3fr;
-    gap: 25px;
-}
-
-.receita-card {
-    background-color: var(--branco);
-    border-radius: 18px;
-    padding: 22px 28px;
-}
-
-.receita-card-titulo {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid #EEEEEE;
-    padding-bottom: 12px;
-    margin-bottom: 15px;
-    gap: 10px;
-}
-
-.receita-card-titulo h2 {
-    font-family: var(--font-montserrat);
-    font-size: 21px;
-    color: var(--verde-escuro);
-}
-
-.receita-card-titulo span {
-    font-size: 10px;
-    color: var(--vinho-primario);
-    font-weight: 600;
-}
-
-/* INGREDIENTES */
-
-.lista-ingredientes {
-    list-style: none;
-}
-
-.lista-ingredientes li {
-    font-size: 12px;
-    color: var(--texto-principal);
-    margin: 16px 0;
-    position: relative;
-    padding-left: 22px;
-}
-
-.lista-ingredientes li::before {
-    content: "●";
-    color: var(--vinho-primario);
+/* Esconde visualmente, mas mantém para leitores de tela */
+.sr-only {
     position: absolute;
-    left: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
-/* MODO DE PREPARO */
+/* Contorno visível ao navegar pelo teclado */
+:focus-visible {
+    outline: 3px solid var(--vinho);
+    outline-offset: 2px;
+}
 
-.preparo-etapa {
+/* ---------- 4. BOTÕES ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-family: var(--fonte-texto);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn-verde {
+    background-color: var(--verde);
+    color: var(--branco);
+}
+
+.btn-verde:hover {
+    background-color: var(--verde-hover);
+}
+
+.btn-vinho {
+    background-color: var(--vinho);
+    color: var(--branco);
+}
+
+.btn-vinho:hover {
+    background-color: var(--vinho-escuro);
+}
+
+.btn-contorno {
+    background-color: var(--branco);
+    color: var(--vinho);
+    border-color: var(--vinho);
+}
+
+.btn-contorno:hover {
+    background-color: var(--creme);
+}
+
+/* ---------- 5. HEADER (componente) ---------- */
+.site-header {
+    background-color: var(--cinza-header);
+    /* Faixa vinho embaixo do header */
+    border-bottom: 28px solid var(--vinho-escuro);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.site-header__barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: var(--largura-max);
+    margin: 0 auto;
+    padding: 12px 20px;
+}
+
+.btn-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: none;
+    border-radius: 8px;
+    color: var(--texto);
+    cursor: pointer;
+}
+
+.btn-menu:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Logo + busca ficam juntos no centro */
+.site-header__centro {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin: 13px 0;
+    flex: 0 1 640px;
 }
 
-.etapa-numero {
-    flex-shrink: 0;
-    width: 29px;
-    height: 29px;
-    background-color: var(--verde-escuro);
-    color: var(--branco);
-    border-radius: 50%;
+.site-header__logo img {
+    height: 40px;
+    width: auto;
+}
+
+.busca {
     display: flex;
-    justify-content: center;
     align-items: center;
-    font-size: 12px;
+    flex: 1;
+    background-color: var(--cinza-busca);
+    border-radius: var(--raio-pilula);
+    padding: 6px 8px 6px 16px;
 }
 
-.etapa-final {
-    background-color: var(--vinho-primario);
+.busca input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 14px;
 }
 
-.etapa-texto strong {
-    font-size: 12px;
-    color: var(--texto-principal);
+.busca button {
+    display: flex;
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    padding: 4px;
 }
 
-.etapa-texto p {
-    font-size: 11px;
-    color: var(--texto-secundario);
-    margin-top: 4px;
-    line-height: 1.4;
+.btn-entrar {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--verde);
+    color: var(--branco);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 6px 6px 6px 22px;
+    border-radius: var(--raio-pilula);
+    transition: background-color 0.2s;
 }
 
-/* RODAPÉ */
+.btn-entrar:hover {
+    background-color: var(--verde-hover);
+}
 
-.receita-footer {
-    background-color: var(--vinho-categorias);
+.btn-entrar__icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: var(--cinza-busca);
+    color: var(--vinho);
+}
+
+/* ---------- 6. MENU LATERAL (componente) ---------- */
+.menu-fundo {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    z-index: 90;
+}
+
+.menu-lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: min(320px, 85vw);
+    background-color: var(--branco);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.3s, visibility 0.3s;
+    z-index: 100;
+}
+
+/* Classe adicionada pelo JS quando o menu abre */
+body.menu-aberto .menu-fundo {
+    opacity: 1;
+    visibility: visible;
+}
+
+body.menu-aberto .menu-lateral {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+body.menu-aberto {
+    overflow: hidden;
+}
+
+.menu-lateral__topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--vinho-escuro);
+    color: var(--branco);
+    padding: 18px 20px;
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+}
+
+.menu-lateral__fechar {
+    background: none;
+    border: none;
+    color: var(--branco);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+.menu-lateral ul {
+    list-style: none;
+    padding: 16px 0;
+}
+
+.menu-lateral a {
+    display: block;
+    padding: 14px 20px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.menu-lateral a:hover,
+.menu-lateral a[aria-current="page"] {
+    background-color: var(--creme);
+    color: var(--vinho);
+}
+
+/* ---------- 7. FAIXA DE TÍTULO VINHO ("O QUE VAMOS COMER?") ---------- */
+.faixa-titulo {
+    background-color: var(--vinho-escuro);
+    color: var(--branco);
+    font-family: var(--fonte-titulo);
+    font-weight: 500;
+    font-size: clamp(22px, 4vw, 34px);
+    text-align: center;
+    letter-spacing: 1px;
+    padding: 12px 24px;
+    border-radius: var(--raio);
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+/* ---------- 8. FOOTER (componente) ---------- */
+.site-footer {
+    background-color: var(--vinho-escuro);
     color: var(--branco);
     text-align: center;
-    padding: 18px;
+    font-size: 12px;
+    padding: 18px 20px;
     margin-top: 50px;
-    font-size: 11px;
 }
 
-/* =========================================
-    RESPONSIVIDADE (TELAS MENORES)
-   ========================================= */
+/* ---------- 9. PÁGINA EM CONSTRUÇÃO (temporário) ---------- */
+.em-construcao {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--texto-secundario);
+}
+
+.em-construcao h1 {
+    color: var(--verde);
+    margin-bottom: 10px;
+}
+
+/* ---------- 10. RESPONSIVIDADE DOS COMPONENTES ---------- */
 @media (max-width: 768px) {
-
-    .receita-header {
-        padding: 10px 15px;
-        gap: 12px;
+    .site-header {
+        border-bottom-width: 16px;
     }
 
-    .logo-receitalha img {
-        height: 35px;
+    .site-header__barra {
+        padding: 10px 14px;
+        gap: 10px;
     }
 
-    .barra-pesquisa {
+    .site-header__centro {
+        flex: 0 1 auto;
+    }
+
+    /* No celular a busca some do header (fica só o logo) */
+    .busca {
         display: none;
     }
 
-    .botao-entrar {
-        padding: 9px 20px;
-        font-size: 12px;
+    .site-header__logo img {
+        height: 32px;
     }
 
-    .receita-container {
-        margin: 15px;
-        padding: 20px;
+    .btn-entrar {
+        padding: 5px 5px 5px 14px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 380px) {
+    /* Em telas bem pequenas mostra só o ícone do Entrar */
+    .btn-entrar__texto {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
     }
 
-    .receita-apresentacao {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .receita-foto img {
-        height: 230px;
-    }
-
-    .receita-resumo h1 {
-        font-size: 27px;
-    }
-
-    .receita-informacoes {
-        grid-template-columns: 1fr;
-    }
-
-    .receita-detalhes {
-        flex-wrap: wrap;
-    }
-
-    .receita-botoes {
-        flex-wrap: wrap;
+    .btn-entrar {
+        padding: 5px;
     }
 }
