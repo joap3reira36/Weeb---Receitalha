@@ -1,0 +1,287 @@
+/* =========================================================
+   TELAS DE CONTA: LOGIN (login.html)
+   O layout (painel verde + formulário) é o mesmo da tela
+   Registrar, então registrar.html pode usar este arquivo.
+   Depende de css/style.css (variáveis e componentes).
+   ========================================================= */
+
+.conta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 28px;
+    max-width: 1000px;
+    margin: 30px auto 0;
+    padding: 28px;
+    background-color: var(--creme);
+    border-radius: var(--raio-grande);
+}
+
+/* ---------- Painel verde ---------- */
+.conta__painel {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    background-color: var(--verde);
+    color: var(--branco);
+    border-radius: 18px;
+    padding: 34px 32px;
+}
+
+.conta__marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.conta__marca-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--creme);
+    color: var(--verde);
+}
+
+.conta__painel h2 {
+    font-size: clamp(28px, 3.4vw, 38px);
+    line-height: 1.15;
+}
+
+.conta__painel > p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.conta__inspiracao {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: var(--raio);
+    padding: 18px 20px;
+}
+
+.conta__inspiracao small {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.conta__inspiracao blockquote {
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.conta__rodape {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.conta__rodape svg {
+    color: #E57373;
+}
+
+/* ---------- Card do formulário ---------- */
+.conta__form-card {
+    background-color: var(--branco);
+    border-radius: 18px;
+    padding: 34px 36px;
+}
+
+.conta__form-card h1 {
+    color: var(--verde);
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+
+/* Tracinho vinho acima do título */
+.conta__form-card h1::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 4px;
+    border-radius: 2px;
+    background-color: var(--vinho);
+    margin-bottom: 14px;
+}
+
+.conta__subtitulo {
+    font-size: 13px;
+    color: var(--texto-secundario);
+    margin-bottom: 24px;
+}
+
+/* ---------- Campos ---------- */
+.campo {
+    margin-bottom: 18px;
+}
+
+.campo label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.campo__caixa {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--cinza-claro);
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    padding: 0 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo__caixa:focus-within {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(36, 82, 45, 0.15);
+}
+
+.campo__icone {
+    display: flex;
+    color: var(--vinho);
+}
+
+.campo input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    outline: none;
+    padding: 12px 0;
+    font-size: 14px;
+}
+
+.campo__olho {
+    display: flex;
+    background: none;
+    border: none;
+    color: var(--verde);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+}
+
+.campo__erro {
+    min-height: 16px;
+    font-size: 12px;
+    color: #B3261E;
+    margin-top: 4px;
+}
+
+/* Campo com erro (classe colocada pelo JS) */
+.campo--invalido .campo__caixa {
+    border-color: #B3261E;
+}
+
+/* ---------- Lembrar / esqueci ---------- */
+.conta__opcoes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.conta__lembrar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--texto-secundario);
+    cursor: pointer;
+}
+
+.conta__lembrar input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--verde);
+}
+
+.link-vinho {
+    color: var(--vinho);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.link-vinho:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Botões e rodapé do formulário ---------- */
+.btn-bloco {
+    width: 100%;
+    padding: 13px;
+}
+
+.conta__divisor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--texto-secundario);
+    margin: 16px 0;
+}
+
+.conta__divisor::before,
+.conta__divisor::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--borda);
+}
+
+.btn-visitante {
+    background-color: var(--branco);
+    color: var(--verde);
+    border-color: var(--borda);
+}
+
+.btn-visitante:hover {
+    background-color: var(--cinza-claro);
+}
+
+.conta__mensagem {
+    min-height: 20px;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--verde);
+}
+
+.conta__trocar {
+    text-align: center;
+    font-size: 12px;
+    color: var(--texto-secundario);
+    margin-top: 8px;
+}
+
+/* ---------- Ajustes básicos para telas menores ----------
+   (a responsividade completa ainda está em aberto, ver README) */
+@media (max-width: 800px) {
+    .conta {
+        grid-template-columns: minmax(0, 1fr);
+        margin: 20px 15px 0;
+        padding: 16px;
+    }
+
+    /* No celular o formulário aparece primeiro */
+    .conta__form-card {
+        order: -1;
+        padding: 26px 22px;
+    }
+}

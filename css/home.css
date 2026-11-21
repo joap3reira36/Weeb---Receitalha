@@ -1,0 +1,112 @@
+/* =========================================================
+   PÁGINA: HOME (index.html)
+   Depende de css/style.css (variáveis e componentes).
+   ========================================================= */
+
+.pagina-home main {
+    padding-top: 30px;
+}
+
+/* ---------- Banner principal ---------- */
+.banner {
+    display: block;
+    max-width: 900px;
+    margin: 0 auto 28px;
+    border-radius: var(--raio-grande);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.banner:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.banner img {
+    width: 100%;
+    height: auto;
+}
+
+/* ---------- Receitas em destaque ---------- */
+.destaques {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.destaques__titulo {
+    font-size: 22px;
+    margin-bottom: 24px;
+}
+
+.destaques__lista {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 290px));
+    justify-content: center;
+    gap: 30px;
+}
+
+/* Card de receita (pode ser reaproveitado em outras páginas) */
+.card-receita {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--creme);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-receita:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
+}
+
+.card-receita img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+.card-receita__corpo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 18px 16px 20px;
+    flex: 1;
+}
+
+.card-receita h3 {
+    font-family: var(--fonte-texto);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.card-receita__info {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.card-receita .btn {
+    margin-top: auto;
+    font-size: 12px;
+    padding: 8px 26px;
+}
+
+/* ---------- Ajustes básicos para telas menores ----------
+   (a responsividade completa ainda está em aberto, ver README) */
+@media (max-width: 900px) {
+    .destaques__lista {
+        grid-template-columns: repeat(2, minmax(0, 290px));
+    }
+}
+
+@media (max-width: 600px) {
+    .destaques__lista {
+        grid-template-columns: minmax(0, 340px);
+    }
+}

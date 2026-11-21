@@ -23,10 +23,13 @@ Site de receitas italianas desenvolvido para a disciplina **Ferramentas Web e UX
 ├── contato.html
 ├── css/
 │   ├── style.css         → global: variáveis, header, menu lateral, footer, botões
+│   ├── home.css          → só da Home
 │   ├── categorias.css    → só da página de categorias
+│   ├── conta.css         → telas de conta (login; pode ser usado no registrar)
 │   └── receita.css       → modelo usado por todas as receitas
 ├── js/
-│   └── index.js          → menu lateral e filtros
+│   ├── index.js          → global: menu lateral e filtros
+│   └── login.js          → validação do login, mostrar senha, "lembrar de mim"
 └── imagens/
 ```
 
@@ -40,17 +43,24 @@ Site de receitas italianas desenvolvido para a disciplina **Ferramentas Web e UX
 
 ## Telas
 
-| Tela | Arquivo | Status |
-|---|---|---|
-| Home | `index.html` | em construção |
-| Menu lateral | (em todas as páginas) | ✅ |
-| Categorias | `categorias.html` | ✅ |
-| Receita 1: Bruschetta | `receita1.html` | ✅ |
-| Receita 2: Lasanha | `receita2.html` | a fazer |
-| Receita 3: Tiramisù | `receita3.html` | a fazer |
-| Login | `login.html` | em construção |
-| Registrar | `registrar.html` | em construção |
-| Contato | `contato.html` | em construção |
+| Tela | Arquivo | Responsável | Status |
+|---|---|---|---|
+| Home | `index.html` | João Alexandre de Moura | ✅ |
+| Menu lateral | (em todas as páginas) | — | ✅ |
+| Categorias | `categorias.html` | João Alexandre de Moura | ✅ |
+| Login | `login.html` | João Alexandre de Moura | ✅ |
+| Receita 1: Bruschetta | `receita1.html` | _a definir_ | ✅ |
+| Receita 2: Lasanha | `receita2.html` | _a definir_ | a fazer |
+| Receita 3: Tiramisù | `receita3.html` | _a definir_ | a fazer |
+| Registrar | `registrar.html` | _a definir_ | em construção |
+| Contato | `contato.html` | _a definir_ | em construção |
+
+## Pendências
+
+- [ ] **Responsividade para celular** em todas as páginas (layout mobile completo, testes em telas pequenas). **Responsável: em aberto**, ainda não foi definido quem vai fazer.
+- [ ] Páginas `receita2.html` e `receita3.html` (os cards da Home já apontam para elas)
+- [ ] Telas Registrar e Contato
+- [ ] Publicar no GitHub Pages e colocar o link no topo deste README
 
 ## Como rodar
 
@@ -58,4 +68,5 @@ Abra o `index.html` no navegador, ou use a extensão **Live Server** do VS Code.
 
 ## Integrantes
 
-- _Nome — responsável por..._
+- **João Alexandre de Moura**: Home (`index.html`), Categorias (`categorias.html`) e Login (`login.html`)
+- _Nome: responsável por..._

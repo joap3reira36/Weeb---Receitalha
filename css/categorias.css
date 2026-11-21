@@ -54,11 +54,32 @@
 }
 
 .escolha__topo {
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
     margin-bottom: 30px;
+}
+
+/* Textos ficam na frente da ilustração */
+.escolha__topo > div,
+.escolha__frase {
+    position: relative;
+    z-index: 1;
+}
+
+/* Ilustração do tomate (decorativa, atrás do título) */
+.escolha__ilustracao {
+    position: absolute;
+    left: 36%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 230px;
+    height: auto;
+    opacity: 0.85;
+    pointer-events: none;
+    z-index: 0;
 }
 
 .escolha__chamada {
@@ -177,5 +198,12 @@
     .escolha__frase {
         align-self: center;
         font-size: 24px;
+    }
+
+    .escolha__ilustracao {
+        left: auto;
+        right: 0;
+        width: 150px;
+        opacity: 0.35;
     }
 }

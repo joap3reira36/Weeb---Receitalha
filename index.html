@@ -12,11 +12,12 @@
 
     <!-- CSS global (header, menu, footer, botões) + CSS da página -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
 
     <!-- JS global (menu lateral etc.). "defer" executa depois do HTML carregar -->
     <script src="js/index.js" defer></script>
 </head>
-<body>
+<body class="pagina-home">
 
     <!-- ===== HEADER (igual em todas as páginas) ===== -->
     <header class="site-header">
@@ -62,10 +63,51 @@
     </nav>
 
     <main class="container">
-        <!-- TODO: montar a tela "Home" seguindo o Figma -->
-        <section class="em-construcao">
-            <h1>Home</h1>
-            <p>Página em construção.</p>
+
+        <!-- ===== BANNER (a imagem já tem o texto e o botão; o link leva às categorias) ===== -->
+        <a href="categorias.html" class="banner">
+            <img src="imagens/receitalha_banner_home.jpg" width="1600" height="533"
+                 alt="Receitalha: Sabores da Itália na sua cozinha. Receitas práticas, massas irresistíveis e muito sabor. Ver receitas">
+        </a>
+
+        <h1 class="faixa-titulo">O QUE VAMOS COMER?</h1>
+
+        <!-- ===== RECEITAS EM DESTAQUE ===== -->
+        <section class="destaques" aria-labelledby="titulo-destaques">
+            <h2 class="destaques__titulo" id="titulo-destaques">Receitas em destaque</h2>
+
+            <ul class="destaques__lista">
+                <li>
+                    <article class="card-receita">
+                        <img src="imagens/bruschetta_italiana.jpg" alt="Bruschetta italiana com tomate e manjericão" loading="lazy">
+                        <div class="card-receita__corpo">
+                            <h3>Bruschetta italiana</h3>
+                            <p class="card-receita__info">25 min &bull; Fácil</p>
+                            <a href="receita1.html" class="btn btn-verde">Ver receita</a>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="card-receita">
+                        <img src="imagens/lasanha_bolonhesa.jpg" alt="Lasanha à bolonhesa gratinada" loading="lazy">
+                        <div class="card-receita__corpo">
+                            <h3>Lasanha à bolonhesa</h3>
+                            <p class="card-receita__info">60 min &bull; Médio</p>
+                            <a href="receita2.html" class="btn btn-verde">Ver receita</a>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="card-receita">
+                        <img src="imagens/tiramisu_classico.jpg" alt="Fatia de tiramisù com cacau" loading="lazy">
+                        <div class="card-receita__corpo">
+                            <h3>Tiramisù clássico</h3>
+                            <p class="card-receita__info">30 min &bull; Fácil</p>
+                            <a href="receita3.html" class="btn btn-verde">Ver receita</a>
+                        </div>
+                    </article>
+                </li>
+            </ul>
         </section>
     </main>
 
