@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lasanha à bolonhesa - Receitalha</title>
+
+    <!-- Fontes: Montserrat (títulos), Inter (textos) e Dancing Script (frases manuscritas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS global (header, menu, footer, botões) + CSS da página -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/receita.css">
+
+    <!-- JS global (menu lateral etc.). "defer" executa depois do HTML carregar -->
+    <script src="js/index.js" defer></script>
+</head>
+<body>
+
+    <!-- ===== HEADER (igual em todas as páginas) ===== -->
+    <header class="site-header">
+        <div class="site-header__barra">
+            <button class="btn-menu" type="button" aria-label="Abrir menu" aria-controls="menu-lateral" aria-expanded="false">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+
+            <div class="site-header__centro">
+                <a href="index.html" class="site-header__logo">
+                    <img src="imagens/receitalha_logo.png" alt="Receitalha - página inicial">
+                </a>
+
+                <form class="busca" role="search" action="#">
+                    <label for="busca" class="sr-only">Pesquisar receitas</label>
+                    <input type="search" id="busca" name="q" placeholder="Pesquise aqui...">
+                    <button type="submit" aria-label="Pesquisar">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </button>
+                </form>
+            </div>
+
+            <button class="btn-busca-mobile" type="button" aria-label="Abrir pesquisa" aria-controls="busca" aria-expanded="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+
+            <a href="login.html" class="btn-entrar">
+                <span class="btn-entrar__texto">Entrar</span>
+                <span class="btn-entrar__icone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ===== MENU LATERAL (abre pelo botão ☰, controlado em js/index.js) ===== -->
+    <div class="menu-fundo" data-fechar-menu></div>
+    <nav class="menu-lateral" id="menu-lateral" aria-label="Menu principal">
+        <div class="menu-lateral__topo">
+            <span>Receitalha</span>
+            <button class="menu-lateral__fechar" type="button" aria-label="Fechar menu" data-fechar-menu>&times;</button>
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="categorias.html">Categorias</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><a href="login.html">Entrar</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <article class="receita">
+
+            <!-- Caminho da página -->
+            <nav class="breadcrumb" aria-label="Você está em">
+                <ol>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="categorias.html">Pratos principais</a></li>
+                    <li aria-current="page">Lasanha à bolonhesa</li>
+                </ol>
+            </nav>
+
+            <!-- Foto e resumo -->
+            <section class="receita__apresentacao">
+                <div class="receita__foto">
+                    <img src="imagens/lasanha_bolonhesa.jpg" alt="Lasanha à bolonhesa gratinada, servida em travessa de vidro">
+                </div>
+
+                <div class="receita__resumo">
+                    <span class="receita__tag">PRATO PRINCIPAL</span>
+                    <h1>Lasanha à bolonhesa</h1>
+                    <p class="receita__descricao">Camadas generosas de massa, molho bolonhesa e queijo derretido: o clássico perfeito para o almoço de domingo em família.</p>
+
+                    <dl class="receita__detalhes">
+                        <div><dt>TEMPO</dt><dd>60 min</dd></div>
+                        <div><dt>NÍVEL</dt><dd>Médio</dd></div>
+                        <div><dt>RENDE</dt><dd>6 porções</dd></div>
+                    </dl>
+
+                    <div class="receita__botoes">
+                        <button type="button" class="btn btn-verde">&#9825; Salvar receita</button>
+                        <button type="button" class="btn btn-contorno">Compartilhar</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ingredientes e modo de preparo -->
+            <section class="receita__informacoes">
+                <div class="receita-card">
+                    <div class="receita-card__titulo">
+                        <h2>Ingredientes</h2>
+                        <span class="receita-card__selo">6 PORÇÕES</span>
+                    </div>
+                    <ul class="ingredientes">
+                        <li>500 g de carne moída</li>
+                        <li>15 folhas de massa para lasanha</li>
+                        <li>500 ml de molho de tomate</li>
+                        <li>300 g de muçarela fatiada</li>
+                        <li>150 g de parmesão ralado</li>
+                        <li>Cebola, alho, azeite, sal e pimenta</li>
+                    </ul>
+                </div>
+
+                <div class="receita-card">
+                    <div class="receita-card__titulo">
+                        <h2>Modo de preparo</h2>
+                        <span class="receita-card__selo receita-card__selo--alerta">CONTÉM GLÚTEN</span>
+                    </div>
+                    <!-- Os números (1, 2, 3, 4) são gerados pelo CSS -->
+                    <ol class="preparo">
+                        <li><div><strong>Refogue a carne</strong><p>Doure a cebola e o alho no azeite, junte a carne moída e tempere.</p></div></li>
+                        <li><div><strong>Prepare o molho</strong><p>Acrescente o molho de tomate e deixe apurar por 15 minutos.</p></div></li>
+                        <li><div><strong>Monte as camadas</strong><p>Alterne massa, molho, muçarela e parmesão em um refratário.</p></div></li>
+                        <li><div><strong>Leve ao forno</strong><p>Asse a 200 °C por cerca de 30 minutos, até gratinar.</p></div></li>
+                    </ol>
+                </div>
+            </section>
+
+        </article>
+    </main>
+
+    <!-- ===== FOOTER (igual em todas as páginas) ===== -->
+    <footer class="site-footer">
+        <p>Receitalha &middot; Projeto acadêmico de Ferramentas Web e UX</p>
+    </footer>
+
+</body>
+</html>
