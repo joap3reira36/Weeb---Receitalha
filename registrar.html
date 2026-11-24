@@ -3,22 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Criar conta - Receitalha</title>
-
-    <!-- Fontes: Montserrat (títulos), Inter (textos) e Dancing Script (frases manuscritas) -->
+    <title>Contato - Receitalha</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
-
-    <!-- CSS global (header, menu, footer, botões) + CSS da página -->
     <link rel="stylesheet" href="css/style.css">
-
-    <!-- JS global (menu lateral etc.). "defer" executa depois do HTML carregar -->
+    <link rel="stylesheet" href="css/conta.css">
     <script src="js/index.js" defer></script>
 </head>
 <body>
-
-    <!-- ===== HEADER (igual em todas as páginas) ===== -->
     <header class="site-header">
         <div class="site-header__barra">
             <button class="btn-menu" type="button" aria-label="Abrir menu" aria-controls="menu-lateral" aria-expanded="false">
@@ -46,7 +39,6 @@
         </div>
     </header>
 
-    <!-- ===== MENU LATERAL (abre pelo botão ☰, controlado em js/index.js) ===== -->
     <div class="menu-fundo" data-fechar-menu></div>
     <nav class="menu-lateral" id="menu-lateral" aria-label="Menu principal">
         <div class="menu-lateral__topo">
@@ -56,23 +48,90 @@
         <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="categorias.html">Categorias</a></li>
-            <li><a href="contato.html">Contato</a></li>
+            <li><a href="contato.html" aria-current="page">Contato</a></li>
             <li><a href="login.html">Entrar</a></li>
         </ul>
     </nav>
 
-    <main class="container">
-        <!-- TODO: montar a tela "Criar conta" seguindo o Figma -->
-        <section class="em-construcao">
-            <h1>Criar conta</h1>
-            <p>Página em construção.</p>
-        </section>
+    <main>
+        <div class="conta">
+            <aside class="conta__painel">
+                <div class="conta__marca">
+                    <span class="conta__marca-icone">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 9.18 0A4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
+                    </span>
+                    Receitalha
+
+            <section class="conta__form-card">
+                <h1>Crie sua conta</h1>
+                <p class="conta__subtitulo">Faça parte da comunidade e guarde suas melhores descobertas.</p>
+
+                <form id="form-cadastro" action="#" novalidate>
+                    <div class="campo">
+                        <label for="nome">NOME</label>
+                        <div class="campo__caixa">
+                            <input type="text" id="nome" name="nome" placeholder="Seu nome" autocomplete="given-name" required>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">E-MAIL</label>
+                        <div class="campo__caixa">
+                            <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" autocomplete="email" required>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="senha">SENHA</label>
+                        <div class="campo__caixa">
+                            <input type="password" id="senha" name="senha" placeholder="Crie uma senha" autocomplete="new-password" minlength="8" required>
+                            <button type="button" class="campo__olho" aria-label="Mostrar senha" aria-controls="senha">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="confirmar-senha">CONFIRMAR SENHA</label>
+                        <div class="campo__caixa">
+                            <input type="password" id="confirmar-senha" name="confirmar-senha" placeholder="Repita a senha" autocomplete="new-password" minlength="8" required>
+                            <button type="button" class="campo__olho" aria-label="Mostrar senha" aria-controls="confirmar-senha">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="conta__mensagem" id="mensagem-form" role="status" aria-live="polite"></p>
+                    <button type="submit" class="btn btn-vinho btn-bloco">Criar minha conta</button>
+                </form>
+
+                <p class="conta__trocar">Já possui conta? <a href="login.html" class="link-vinho">Entrar</a></p>
+            </section>
+        </div>
+          </div>
+                <h2>Sua cozinha,<br>suas receitas.</h2>
+                <p>Crie um perfil para deixar tudo organizado e encontrar inspiração sempre que quiser.</p>
+                                <ul class="painel__lista">
+                    <li>
+                        <span class="painel__icone" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+                        <div><strong>Salve seus favoritos</strong><span>Tenha suas receitas sempre à mão</span></div>
+                    </li>
+                    <li>
+                        <span class="painel__icone" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <div><strong>Organize seu repertório</strong><span>Encontre o prato certo rapidamente.</span></div>
+                    </li>
+                    <li>
+                        <span class="painel__icone" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+                        <div><strong>Descubra novos sabores</strong><span>Explore sugestões feitas para você.</span></div>
+                    </li>
+                </ul>
+                <p class="painel__frase">Cadastro gratuito • rápido • feito para cozinhar</p>
+            </aside>
     </main>
 
-    <!-- ===== FOOTER (igual em todas as páginas) ===== -->
     <footer class="site-footer">
         <p>Receitalha &middot; Projeto acadêmico de Ferramentas Web e UX</p>
     </footer>
-
 </body>
 </html>
+
