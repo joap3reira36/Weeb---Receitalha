@@ -1,0 +1,325 @@
+.cadastro {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 24px;
+    max-width: 1000px;
+    margin: 16px auto 0;
+    padding: 30px;
+    background: var(--creme);
+    border-radius: var(--raio-grande);
+}
+
+.cadastro__card {
+    min-height: 558px;
+    background: var(--branco);
+    border-radius: 18px;
+    padding: 34px 36px 28px;
+}
+
+.cadastro__traco {
+    display: block;
+    width: 28px;
+    height: 4px;
+    margin-bottom: 14px;
+    border-radius: var(--raio-pilula);
+    background: var(--vinho);
+}
+
+.cadastro__card h1 {
+    color: var(--verde);
+    font-size: 30px;
+}
+
+.cadastro__subtitulo {
+    margin: 6px 0 22px;
+    color: var(--texto-secundario);
+    font-size: 13px;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.formulario__linha {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.campo {
+    min-width: 0;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+}
+
+.campo input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1.5px solid transparent;
+    border-radius: 10px;
+    background: var(--cinza-claro);
+    color: var(--texto);
+    font-size: 14px;
+    transition: border-color .2s, background-color .2s;
+}
+
+.campo input::placeholder {
+    color: #8a8580;
+}
+
+.campo input:focus {
+    border-color: var(--vinho);
+    background: var(--branco);
+    outline: none;
+}
+
+.formulario.foi-enviado .campo input:invalid,
+.campo--invalido input {
+    border-color: #b3261e;
+}
+
+.campo__caixa {
+    position: relative;
+}
+
+.campo__caixa input {
+    padding-left: 40px;
+}
+
+.campo__caixa:has(.campo__olho) input {
+    padding-right: 44px;
+}
+
+.campo__icone {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--vinho);
+    pointer-events: none;
+}
+
+.campo__olho {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--verde);
+    cursor: pointer;
+}
+
+.campo__olho:hover {
+    background: rgba(36,82,45,.08);
+}
+
+.campo__olho.visivel .icone-olho {
+    opacity: .45;
+}
+
+.formulario__mensagem {
+    min-height: 18px;
+    color: #b3261e;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.formulario__mensagem.sucesso {
+    color: var(--verde);
+}
+
+.formulario__enviar {
+    width: 100%;
+    padding: 13px 22px;
+    font-size: 14px;
+}
+
+.cadastro__login {
+    margin-top: 16px;
+    text-align: center;
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+.cadastro__login a {
+    color: var(--verde);
+    font-weight: 700;
+}
+
+.cadastro__painel {
+    height: 558px;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 28px 24px;
+    border-radius: 18px;
+    background: var(--verde);
+    color: var(--branco);
+}
+
+.painel__marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.painel__logo {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--creme);
+    color: var(--verde);
+}
+
+.painel__nome {
+    font-family: var(--fonte-titulo);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.cadastro__painel h2 {
+    margin-bottom: 12px;
+    font-size: 28px;
+    line-height: 1.25;
+}
+
+.painel__texto {
+    margin-bottom: 24px;
+    color: rgba(255,255,255,.78);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.painel__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+}
+
+.painel__lista li {
+    width: 358px;
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.1);
+}
+
+.painel__icone {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--creme);
+    color: var(--vinho);
+}
+
+.painel__lista strong {
+    display: block;
+    font-size: 12px;
+}
+
+.painel__lista div span {
+    font-size: 11px;
+    color: rgba(255,255,255,.75);
+}
+
+.painel__frase {
+    width: 358px;
+    height: 17px;
+    margin-top: auto;
+    margin-bottom: 0;
+    padding: 0;
+    line-height: 17px;
+    text-align: center;
+    font-size: 10px;
+    color: #ffffff;
+}
+
+.painel__links {
+    margin-top: auto;
+    padding-top: 24px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.painel__links a {
+    text-decoration: none;
+}
+
+.painel__links a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+    .cadastro {
+        grid-template-columns: 1fr;
+        margin: 16px 15px 0;
+        padding: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+    .cadastro {
+        margin: 0;
+        padding: 18px 16px 24px;
+        border-radius: 0;
+    }
+    .cadastro__card {
+        padding: 26px 20px 22px;
+        text-align: center;
+    }
+    .cadastro__traco {
+        margin-left: 0;
+    }
+    .cadastro__card h1 {
+        font-size: 26px;
+    }
+    .cadastro__subtitulo {
+        font-size: 12px;
+    }
+    .formulario {
+        gap: 18px;
+        text-align: left;
+    }
+    .formulario__linha {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .campo input {
+        padding: 14px;
+        font-size: 16px;
+    }
+    .campo__caixa input {
+        padding-left: 40px;
+    }
+    .cadastro__painel {
+        display: none;
+    }
+}
