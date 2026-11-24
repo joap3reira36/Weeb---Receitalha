@@ -45,7 +45,7 @@ Site de receitas italianas desenvolvido para a disciplina **Ferramentas Web e UX
 
 | Tela | Arquivo | Responsável | Status |
 |---|---|---|---|
-| Home | `index.html` | João Alexandre de Moura | ✅ |
+| Home | `index.html` | João Alexandre de Moura | PARCIAL ⚠️ |
 | Menu lateral | (em todas as páginas) | — | ✅ |
 | Categorias | `categorias.html` | João Alexandre de Moura | ✅ |
 | Login | `login.html` | João Alexandre de Moura | ✅ |
@@ -61,6 +61,7 @@ Site de receitas italianas desenvolvido para a disciplina **Ferramentas Web e UX
 - [ ] Páginas `receita3.html` (os cards da Home já apontam para elas)
 - [ ] Tela de Contato
 - [ ] Publicar no GitHub Pages e colocar o link no topo deste README
+- [ ] Ajustar formatação e espaçamento no `index.html`, falta também arrumar o design de fundo e adicionar o restante dos elementos.
 
 ## Como rodar
 
