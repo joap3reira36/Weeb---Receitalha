@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicar receita - Receitalha</title>
+
+    <!-- Fontes: Montserrat (títulos), Inter (textos) e Dancing Script (frases manuscritas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS global (header, menu, footer, botões) + CSS da página -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/publicar.css">
+
+    <!-- JS global (menu lateral etc.). "defer" executa depois do HTML carregar -->
+    <!-- Login simulado (SEM defer, para redirecionar antes da página aparecer) -->
+    <script src="js/auth.js"></script>
+
+    <script src="js/index.js" defer></script>
+    <script src="js/publicar.js" defer></script>
+</head>
+<body class="pagina-publicar">
+
+    <!-- ===== HEADER (igual em todas as páginas) ===== -->
+    <header class="site-header">
+        <div class="site-header__barra">
+            <button class="btn-menu" type="button" aria-label="Abrir menu" aria-controls="menu-lateral" aria-expanded="false">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+
+            <div class="site-header__centro">
+                <a href="index.html" class="site-header__logo">
+                    <img src="imagens/receitalha_logo.png" alt="Receitalha - página inicial">
+                </a>
+
+                <form class="busca" role="search" action="#">
+                    <label for="busca" class="sr-only">Pesquisar receitas</label>
+                    <input type="search" id="busca" name="q" placeholder="Pesquise aqui...">
+                    <button type="submit" aria-label="Pesquisar">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </button>
+                </form>
+            </div>
+
+            <a href="login.html" class="btn-entrar">
+                <span class="btn-entrar__texto">Entrar</span>
+                <span class="btn-entrar__icone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ===== MENU LATERAL (abre pelo botão ☰, controlado em js/index.js) ===== -->
+    <div class="menu-fundo" data-fechar-menu></div>
+    <nav class="menu-lateral" id="menu-lateral" aria-label="Menu principal">
+        <div class="menu-lateral__topo">
+            <span>Receitalha</span>
+            <button class="menu-lateral__fechar" type="button" aria-label="Fechar menu" data-fechar-menu>&times;</button>
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="categorias.html">Categorias</a></li>
+            <li><a href="publicar.html" aria-current="page">Publicar receita</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><a href="login.html">Entrar</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <section class="publicar">
+            <div class="publicar__topo">
+                <h1>Publicar Nova Receita</h1>
+                <p>Preencha os detalhes abaixo para compartilhar sua receita</p>
+            </div>
+
+            <!-- ===== FORMULÁRIO (validado em js/publicar.js) ===== -->
+            <form id="form-receita" class="publicar__form" novalidate>
+
+                <!-- 1. Informações básicas -->
+                <section class="publicar__secao" aria-labelledby="sec-basico">
+                    <h2 class="publicar__secao-titulo" id="sec-basico"><span class="publicar__secao-numero" aria-hidden="true">1</span> Informações básicas</h2>
+
+                    <div class="publicar__campo">
+                        <label for="titulo">Título da receita</label>
+                        <input type="text" id="titulo" name="titulo" placeholder="Ex.: Bolo de Cenoura com Cobertura de Chocolate" maxlength="80" aria-describedby="erro-titulo">
+                        <p class="publicar__erro" id="erro-titulo" aria-live="polite"></p>
+                    </div>
+
+                    <div class="publicar__campo">
+                        <label for="descricao">Descrição curta</label>
+                        <textarea id="descricao" name="descricao" rows="3" maxlength="200" placeholder="Conte em poucas palavras o que torna essa receita especial..." aria-describedby="erro-descricao"></textarea>
+                        <div class="publicar__rodape-campo">
+                            <p class="publicar__erro" id="erro-descricao" aria-live="polite"></p>
+                            <span class="publicar__contador" id="contador-descricao" aria-hidden="true">0/200</span>
+                        </div>
+                    </div>
+
+                    <div class="publicar__campo">
+                        <span class="publicar__rotulo">Foto de capa da receita <span class="publicar__dica">(opcional)</span></span>
+                        <div class="upload">
+                            <input type="file" id="capa" name="capa" accept="image/*" class="sr-only" aria-describedby="dica-capa erro-capa">
+                            <label for="capa" class="upload__area" id="upload-area">
+                                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                                <span><strong>Clique para enviar</strong> ou arraste a imagem até aqui</span>
+                                <small id="dica-capa">JPG, PNG ou WEBP, até 5 MB</small>
+                            </label>
+                            <div class="upload__previa" id="upload-previa" hidden>
+                                <img id="capa-previa" alt="Pré-visualização da foto de capa">
+                                <button type="button" class="btn btn-contorno" id="remover-capa">Remover foto</button>
+                            </div>
+                        </div>
+                        <p class="publicar__erro" id="erro-capa" aria-live="polite"></p>
+                    </div>
+                </section>
+
+                <!-- 2. Detalhes do preparo -->
+                <section class="publicar__secao" aria-labelledby="sec-detalhes">
+                    <h2 class="publicar__secao-titulo" id="sec-detalhes"><span class="publicar__secao-numero" aria-hidden="true">2</span> Detalhes do preparo</h2>
+
+                    <div class="publicar__linha">
+                        <div class="publicar__campo">
+                            <label for="categoria">Categoria</label>
+                            <select id="categoria" name="categoria" aria-describedby="erro-categoria">
+                                <option value="">Selecione uma categoria</option>
+                                    <option value="Bolos e Tortas">Bolos e Tortas</option>
+                                    <option value="Doces">Doces</option>
+                                    <option value="Salgados">Salgados</option>
+                                    <option value="Massas">Massas</option>
+                                    <option value="Pizzas">Pizzas</option>
+                                    <option value="Carnes">Carnes</option>
+                                    <option value="Sobremesas">Sobremesas</option>
+                                    <option value="Bebidas">Bebidas</option>
+                                    <option value="Outros">Outros</option>
+                            </select>
+                            <p class="publicar__erro" id="erro-categoria" aria-live="polite"></p>
+                        </div>
+
+                        <div class="publicar__campo">
+                            <label for="dificuldade">Dificuldade</label>
+                            <select id="dificuldade" name="dificuldade" aria-describedby="erro-dificuldade">
+                                <option value="">Selecione a dificuldade</option>
+                                <option value="facil">Fácil</option>
+                                <option value="medio">Médio</option>
+                                <option value="dificil">Difícil</option>
+                            </select>
+                            <p class="publicar__erro" id="erro-dificuldade" aria-live="polite"></p>
+                        </div>
+
+                        <div class="publicar__campo">
+                            <label for="tempo">Tempo de preparo (minutos)</label>
+                            <input type="number" id="tempo" name="tempo" min="1" step="1" inputmode="numeric" placeholder="Ex.: 45" aria-describedby="erro-tempo">
+                            <p class="publicar__erro" id="erro-tempo" aria-live="polite"></p>
+                        </div>
+
+                        <div class="publicar__campo">
+                            <label for="rendimento">Rendimento (porções)</label>
+                            <input type="number" id="rendimento" name="rendimento" min="1" step="1" inputmode="numeric" placeholder="Ex.: 8" aria-describedby="erro-rendimento">
+                            <p class="publicar__erro" id="erro-rendimento" aria-live="polite"></p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Ingredientes (linhas criadas por js/publicar.js) -->
+                <section class="publicar__secao" aria-labelledby="sec-ingredientes">
+                    <h2 class="publicar__secao-titulo" id="sec-ingredientes"><span class="publicar__secao-numero" aria-hidden="true">3</span> Ingredientes</h2>
+
+                    <div class="ingredientes__cabecalho" aria-hidden="true">
+                        <span>Quantidade</span>
+                        <span>Unidade</span>
+                        <span>Ingrediente</span>
+                        <span></span>
+                    </div>
+                    <div id="lista-ingredientes"></div>
+                    <p class="publicar__erro" id="erro-ingredientes" aria-live="polite"></p>
+
+                    <button type="button" class="btn btn-contorno publicar__adicionar" id="add-ingrediente">+ Adicionar ingrediente</button>
+                </section>
+
+                <!-- 4. Modo de preparo (passos numerados automaticamente) -->
+                <section class="publicar__secao" aria-labelledby="sec-passos">
+                    <h2 class="publicar__secao-titulo" id="sec-passos"><span class="publicar__secao-numero" aria-hidden="true">4</span> Modo de preparo</h2>
+
+                    <ol id="lista-passos" class="passos"></ol>
+                    <p class="publicar__erro" id="erro-passos" aria-live="polite"></p>
+
+                    <button type="button" class="btn btn-contorno publicar__adicionar" id="add-passo">+ Adicionar passo</button>
+                </section>
+
+                <!-- Ações finais -->
+                <div class="publicar__acoes">
+                    <a href="index.html" class="btn btn-contorno">Cancelar</a>
+                    <button type="submit" class="btn btn-vinho">Publicar Receita</button>
+                </div>
+            </form>
+
+            <!-- Aparece no lugar do formulário depois de publicar -->
+            <div class="publicar__sucesso" id="publicar-sucesso" role="status" tabindex="-1" hidden>
+                <div class="publicar__sucesso-icone"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <h2>Receita publicada!</h2>
+                <p>“<span id="sucesso-titulo"></span>” já está a caminho da comunidade. Você será levado para a página inicial em instantes.</p>
+                <a href="index.html" class="btn btn-verde">Ir para a página inicial</a>
+            </div>
+
+            <!-- Modelos das linhas repetíveis (js/publicar.js copia estes blocos) -->
+            <template id="modelo-ingrediente">
+                <div class="ingrediente">
+                    <input type="text" class="ingrediente__qtd" inputmode="decimal" placeholder="Ex.: 2" aria-label="Quantidade" data-erro="ingredientes">
+                    <select class="ingrediente__unidade" aria-label="Unidade" data-erro="ingredientes">
+                        <option value="">Unidade</option>
+                                <option value="xícaras">xícaras</option>
+                                <option value="colheres de sopa">colheres de sopa</option>
+                                <option value="gramas">gramas</option>
+                                <option value="ml">ml</option>
+                                <option value="unidades">unidades</option>
+                    </select>
+                    <input type="text" class="ingrediente__nome" placeholder="Ex.: Cenoura média" aria-label="Nome do ingrediente" data-erro="ingredientes">
+                    <button type="button" class="btn-lixeira" aria-label="Remover ingrediente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+                </div>
+            </template>
+
+            <template id="modelo-passo">
+                <li class="passo">
+                    <div class="passo__topo">
+                        <span class="passo__num">Passo 1</span>
+                        <button type="button" class="btn-lixeira" aria-label="Remover passo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+                    </div>
+                    <textarea rows="2" placeholder="Descreva o que fazer neste passo..." data-erro="passos"></textarea>
+                </li>
+            </template>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER (igual em todas as páginas) ===== -->
+    <footer class="site-footer">
+        <p>Receitalha &middot; Projeto acadêmico de Ferramentas Web e UX</p>
+    </footer>
+
+</body>
+</html>

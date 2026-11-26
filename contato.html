@@ -12,11 +12,16 @@
 
     <!-- CSS global (header, menu, footer, botões) + CSS da página -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/contato.css">
 
     <!-- JS global (menu lateral etc.). "defer" executa depois do HTML carregar -->
+    <!-- Login simulado (SEM defer, para redirecionar antes da página aparecer) -->
+    <script src="js/auth.js"></script>
+
     <script src="js/index.js" defer></script>
+    <script src="js/contato.js" defer></script>
 </head>
-<body>
+<body class="pagina-contato">
 
     <!-- ===== HEADER (igual em todas as páginas) ===== -->
     <header class="site-header">
@@ -56,16 +61,100 @@
         <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="categorias.html">Categorias</a></li>
+            <li><a href="publicar.html">Publicar receita</a></li>
             <li><a href="contato.html" aria-current="page">Contato</a></li>
             <li><a href="login.html">Entrar</a></li>
         </ul>
     </nav>
 
     <main class="container">
-        <!-- TODO: montar a tela "Contato" seguindo o Figma -->
-        <section class="em-construcao">
-            <h1>Contato</h1>
-            <p>Página em construção.</p>
+        <section class="contato">
+            <div class="contato__topo">
+                <p class="contato__etiqueta">Fale com a Receitalha</p>
+                <h1>Vamos conversar sobre comida boa?</h1>
+                <p>Dúvidas, sugestões ou uma receita especial? Escreva para a gente.</p>
+            </div>
+
+            <div class="contato__grade">
+                <!-- ===== PAINEL VERDE: formas de contato ===== -->
+                <aside class="contato__painel">
+                    <h2>Estamos por aqui</h2>
+                    <p>Adoramos trocar ideias sobre sabores, memórias afetivas e cozinha de verdade.</p>
+
+                    <ul class="contato__infos">
+                        <li class="contato__info">
+                            <span class="contato__info-icone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg></span>
+                            <span>
+                                <small>E-mail</small>
+                                <span>contato@receitalha.com.br</span>
+                            </span>
+                        </li>
+                        <li class="contato__info">
+                            <span class="contato__info-icone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                            <span>
+                                <small>Telefone</small>
+                                <span>(47) 99999-2026</span>
+                            </span>
+                        </li>
+                        <li class="contato__info">
+                            <span class="contato__info-icone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+                            <span>
+                                <small>Atendimento</small>
+                                <span>Seg–Sex, das 9h às 18h</span>
+                            </span>
+                        </li>
+                    </ul>
+
+                    <p class="contato__arroba">@receitalha &bull; receitas que aproximam</p>
+                </aside>
+
+                <!-- ===== FORMULÁRIO (validado em js/contato.js) ===== -->
+                <section class="contato__form-card" aria-labelledby="titulo-form">
+                    <h2 id="titulo-form">Envie uma mensagem</h2>
+                    <p class="contato__subtitulo">Responderemos assim que o café ficar pronto.</p>
+
+                    <form id="form-contato" novalidate>
+                        <div class="contato__linha">
+                            <div class="contato__campo">
+                                <label for="nome">Nome completo</label>
+                                <input type="text" id="nome" name="nome" placeholder="Como podemos chamar você?" autocomplete="name" aria-describedby="erro-nome">
+                                <p class="contato__erro" id="erro-nome" aria-live="polite"></p>
+                            </div>
+
+                            <div class="contato__campo">
+                                <label for="email">E-mail</label>
+                                <input type="email" id="email" name="email" placeholder="voce@email.com" autocomplete="email" aria-describedby="erro-email">
+                                <p class="contato__erro" id="erro-email" aria-live="polite"></p>
+                            </div>
+                        </div>
+
+                        <div class="contato__campo">
+                            <label for="assunto">Assunto</label>
+                            <select id="assunto" name="assunto" aria-describedby="erro-assunto">
+                                <option value="">Selecione um assunto</option>
+                                <option value="duvida">Dúvida sobre uma receita</option>
+                                <option value="sugestao">Sugestão de receita</option>
+                                <option value="site">Problema no site</option>
+                                <option value="parceria">Parceria</option>
+                                <option value="outro">Outro assunto</option>
+                            </select>
+                            <p class="contato__erro" id="erro-assunto" aria-live="polite"></p>
+                        </div>
+
+                        <div class="contato__linha contato__linha--mensagem">
+                            <div class="contato__campo">
+                                <label for="texto">Mensagem</label>
+                                <textarea id="texto" name="texto" rows="3" placeholder="Conte sua ideia, dúvida ou sugestão..." aria-describedby="erro-texto"></textarea>
+                                <p class="contato__erro" id="erro-texto" aria-live="polite"></p>
+                            </div>
+
+                            <button type="submit" class="btn btn-vinho contato__enviar">Enviar mensagem</button>
+                        </div>
+
+                        <p class="contato__mensagem" id="mensagem-contato" role="status"></p>
+                    </form>
+                </section>
+            </div>
         </section>
     </main>
 

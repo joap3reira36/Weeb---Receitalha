@@ -1,0 +1,95 @@
+/* =========================================================
+   PÁGINA: ACESSO (acesso.html)
+   Aparece quando alguém NÃO logado tenta publicar uma receita.
+   Depende de css/style.css (variáveis e componentes).
+   ========================================================= */
+
+.pagina-acesso main {
+    padding-top: 30px;
+}
+
+/* Bloco creme (fundo) com o card branco no centro */
+.acesso {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 28px;
+    background-color: var(--creme);
+    border-radius: var(--raio-grande);
+}
+
+.acesso__card {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 40px 36px 32px;
+    background-color: var(--branco);
+    border-radius: 18px;
+    box-shadow: var(--sombra);
+    text-align: center;
+}
+
+.acesso__icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background-color: var(--vinho-claro);
+    color: var(--vinho);
+}
+
+.acesso__card h1 {
+    color: var(--verde);
+    font-size: clamp(22px, 3.5vw, 28px);
+    margin-bottom: 10px;
+}
+
+/* Tracinho vinho acima do título (igual ao login) */
+.acesso__card h1::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 4px;
+    border-radius: 2px;
+    background-color: var(--vinho);
+    margin: 0 auto 14px;
+}
+
+.acesso__subtitulo {
+    font-size: 14px;
+    color: var(--texto-secundario);
+    margin-bottom: 26px;
+}
+
+.acesso__acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.acesso__acoes .btn {
+    width: 100%;
+    padding: 13px;
+}
+
+.acesso__voltar {
+    display: inline-block;
+    margin-top: 22px;
+    font-size: 13px;
+    color: var(--texto-secundario);
+}
+
+.acesso__voltar:hover {
+    color: var(--vinho);
+}
+
+@media (max-width: 600px) {
+    .acesso {
+        padding: 28px 14px;
+    }
+
+    .acesso__card {
+        padding: 30px 20px 26px;
+    }
+}

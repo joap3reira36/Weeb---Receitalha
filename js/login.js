@@ -3,7 +3,8 @@
    - Mostrar/ocultar a senha
    - Validar e-mail e senha antes de "entrar"
    - "Lembrar de mim": guarda o e-mail no navegador (localStorage)
-   Obs.: o site não tem servidor, então o login é só simulado.
+   Obs.: o site não tem servidor, então o login é só simulado
+   (o estado de "logado" fica no localStorage, ver js/auth.js).
    ========================================================= */
 
 const formLogin = document.getElementById('form-login');
@@ -97,9 +98,12 @@ formLogin.addEventListener('submit', function (evento) {
         // navegador sem localStorage: segue sem lembrar
     }
 
+    // Login simulado: aceita qualquer e-mail/senha válidos e já deixa a pessoa logada (js/auth.js)
+    Receitalha.auth.entrar({ email: campoEmail.value.trim() });
+
     mensagem.textContent = 'Login realizado! Redirecionando...';
     setTimeout(function () {
-        window.location.href = 'index.html';
+        Receitalha.auth.irParaDestino(); // vem de ?destino=..., senão vai para a Home
     }, 1200);
 });
 

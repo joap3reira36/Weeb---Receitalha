@@ -385,7 +385,120 @@ body.menu-aberto {
     margin-bottom: 10px;
 }
 
-/* ---------- 10. RESPONSIVIDADE DOS COMPONENTES ---------- */
+/* ---------- 10. USUÁRIO LOGADO (avatar no header) ----------
+   O js/auth.js troca o botão "Entrar" por este avatar quando há
+   alguém logado, em todas as páginas. */
+
+/* Esconde o "Entrar" desde o início para ele não piscar */
+.esta-logado .btn-entrar {
+    visibility: hidden;
+}
+
+.usuario-menu {
+    position: relative;
+}
+
+.btn-avatar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--verde);
+    color: var(--branco);
+    border: none;
+    border-radius: var(--raio-pilula);
+    padding: 5px 12px 5px 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-avatar:hover,
+.btn-avatar[aria-expanded="true"] {
+    background-color: var(--verde-hover);
+}
+
+.btn-avatar__inicial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: var(--creme);
+    color: var(--vinho);
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.btn-avatar__nome {
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.usuario-menu__lista {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 230px;
+    max-width: calc(100vw - 28px);
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    padding: 8px;
+    z-index: 60;
+}
+
+.usuario-menu__lista[hidden] {
+    display: none;
+}
+
+.usuario-menu__perfil {
+    padding: 8px 12px 12px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.usuario-menu__nome {
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    color: var(--verde);
+}
+
+.usuario-menu__email {
+    font-size: 12px;
+    color: var(--texto-secundario);
+    overflow-wrap: anywhere;
+}
+
+.usuario-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    background: none;
+    border: none;
+    border-radius: 8px;
+    text-align: left;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--texto);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.usuario-menu__item:hover {
+    background-color: var(--creme);
+    color: var(--vinho);
+}
+
+/* ---------- 11. RESPONSIVIDADE DOS COMPONENTES ---------- */
 @media (max-width: 768px) {
     .site-header {
         border-bottom-width: 16px;
@@ -412,6 +525,11 @@ body.menu-aberto {
     .btn-entrar {
         padding: 5px 5px 5px 14px;
         font-size: 13px;
+    }
+
+    /* Avatar: no celular mostra só a inicial e a setinha */
+    .btn-avatar__nome {
+        display: none;
     }
 }
 
