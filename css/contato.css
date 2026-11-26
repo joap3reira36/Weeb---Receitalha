@@ -1,0 +1,284 @@
+/* =========================================================
+   PÁGINA: CONTATO (contato.html)
+   Depende de css/style.css (variáveis e componentes).
+   ========================================================= */
+
+.pagina-contato main {
+    padding-top: 30px;
+}
+
+/* ---------- Bloco creme (fundo da tela) ---------- */
+.contato {
+    position: relative;
+    overflow: hidden;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 44px 52px 52px;
+    background-color: var(--creme);
+    border-radius: var(--raio-grande);
+}
+
+/* Bolinhas decorativas do canto direito */
+.contato::before,
+.contato::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.contato::before {
+    top: 30px;
+    right: 48px;
+    width: 80px;
+    height: 80px;
+    background-color: rgba(107, 46, 62, 0.12);
+}
+
+.contato::after {
+    top: 34px;
+    right: 40px;
+    width: 24px;
+    height: 24px;
+    background-color: rgba(36, 82, 45, 0.28);
+}
+
+/* ---------- Cabeçalho da tela ---------- */
+.contato__topo {
+    position: relative;
+    margin-bottom: 32px;
+}
+
+.contato__etiqueta {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--vinho);
+    margin-bottom: 6px;
+}
+
+.contato__topo h1 {
+    color: var(--verde);
+    font-size: clamp(26px, 4vw, 34px);
+    margin-bottom: 8px;
+}
+
+.contato__topo p:last-child {
+    font-size: 15px;
+}
+
+/* ---------- Grade: painel verde + formulário ---------- */
+.contato__grade {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+    gap: 24px;
+    align-items: start;
+}
+
+/* ---------- Painel verde (informações) ---------- */
+.contato__painel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background-color: var(--verde);
+    color: var(--branco);
+    border-radius: 18px;
+    padding: 30px 24px;
+}
+
+.contato__painel h2 {
+    font-size: 20px;
+}
+
+.contato__painel > p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.contato__infos {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.contato__info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: var(--raio);
+    padding: 12px 14px;
+}
+
+.contato__info-icone {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--creme);
+    color: var(--vinho);
+}
+
+.contato__info small {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.contato__info span:last-child {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.contato__arroba {
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+/* ---------- Card do formulário ---------- */
+.contato__form-card {
+    background-color: var(--branco);
+    border-radius: 18px;
+    padding: 30px 32px;
+}
+
+.contato__form-card h2 {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.contato__subtitulo {
+    font-size: 13px;
+    color: var(--texto-secundario);
+    margin-bottom: 22px;
+}
+
+.contato__linha {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Mensagem + botão lado a lado */
+.contato__linha--mensagem {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+}
+
+/* ---------- Campos ---------- */
+.contato__campo {
+    margin-bottom: 14px;
+}
+
+.contato__campo label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.contato__campo input,
+.contato__campo select,
+.contato__campo textarea {
+    display: block;
+    width: 100%;
+    background-color: var(--cinza-claro);
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    padding: 12px 14px;
+    font-size: 14px;
+    color: var(--texto);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.contato__campo textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.contato__campo input:focus,
+.contato__campo select:focus,
+.contato__campo textarea:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(36, 82, 45, 0.15);
+}
+
+.contato__erro {
+    min-height: 16px;
+    font-size: 12px;
+    color: #B3261E;
+    margin-top: 4px;
+}
+
+/* Campo com erro (classe colocada pelo JS) */
+.contato__campo--invalido input,
+.contato__campo--invalido select,
+.contato__campo--invalido textarea {
+    border-color: #B3261E;
+}
+
+/* Botão alinhado com a caixa de texto (desconta a altura do label) */
+.contato__enviar {
+    margin-top: 23px;
+    padding: 14px 24px;
+    white-space: nowrap;
+}
+
+.contato__mensagem {
+    min-height: 20px;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--verde);
+}
+
+/* ---------- Telas menores ----------
+   (a responsividade completa ainda está em aberto, ver README) */
+@media (max-width: 900px) {
+    .contato {
+        padding: 32px 24px 36px;
+    }
+
+    .contato__grade {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* No celular o formulário aparece primeiro */
+    .contato__form-card {
+        order: -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .contato {
+        padding: 28px 16px 30px;
+    }
+
+    .contato__form-card {
+        padding: 24px 18px;
+    }
+
+    .contato__linha,
+    .contato__linha--mensagem {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .contato__enviar {
+        margin-top: 4px;
+        width: 100%;
+    }
+}

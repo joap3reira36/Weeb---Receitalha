@@ -33,5 +33,10 @@ formulario.addEventListener('submit', (evento) => {
         return;
     }
 
-    window.location.href = 'index.html';
+    // Cadastro simulado: já entra logado (js/auth.js) e vai para ?destino=..., senão para a Home
+    Receitalha.auth.entrar({
+        nome: nome.value.trim() + ' ' + sobrenome.value.trim(),
+        email: email.value.trim()
+    });
+    Receitalha.auth.irParaDestino();
 });

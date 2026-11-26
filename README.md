@@ -21,15 +21,23 @@ Site de receitas italianas desenvolvido para a disciplina **Ferramentas Web e UX
 ├── login.html
 ├── registrar.html
 ├── contato.html
+├── acesso.html           → "entre para publicar" (quem não está logado cai aqui)
+├── publicar.html         → formulário de nova receita (só para logados)
 ├── css/
 │   ├── style.css         → global: variáveis, header, menu lateral, footer, botões
 │   ├── home.css          → só da Home
 │   ├── categorias.css    → só da página de categorias
 │   ├── conta.css         → telas de conta (login; pode ser usado no registrar)
+│   ├── contato.css       → só da página de contato
+│   ├── acesso.css        → só da tela de acesso
+│   ├── publicar.css      → só da tela de publicar receita
 │   └── receita.css       → modelo usado por todas as receitas
 ├── js/
 │   ├── index.js          → global: menu lateral e filtros
-│   └── login.js          → validação do login, mostrar senha, "lembrar de mim"
+│   ├── login.js          → validação do login, mostrar senha, "lembrar de mim"
+│   ├── contato.js        → validação do formulário de contato
+│   ├── auth.js           → login simulado em TODAS as páginas (avatar no header, proteção de páginas)
+│   └── publicar.js       → listas dinâmicas, prévia da foto e validação da receita
 └── imagens/
 ```
 
@@ -53,13 +61,23 @@ Site de receitas italianas desenvolvido para a disciplina **Ferramentas Web e UX
 | Receita 2: Lasanha | `receita2.html` | Jeovana Klein | ✅ |
 | Receita 3: Tiramisù | `receita3.html` | _a definir_ | a fazer |
 | Registrar | `registrar.html` | Jeovana Klein | ✅ |
-| Contato | `contato.html` | João Vitor Pereira | em construção |
+| Contato | `contato.html` | João Vitor Pereira | ✅ |
+| Acesso (login para publicar) | `acesso.html` | — | ✅ |
+| Publicar receita | `publicar.html` | — | ✅ |
+
+## Login simulado (mock)
+
+Não existe servidor. O `js/auth.js` guarda o usuário no `localStorage` (chave `receitalha-usuario`) e é carregado **sem `defer` no `<head>` de todas as páginas**.
+
+- Login e Registrar aceitam qualquer dado válido e já deixam a pessoa logada.
+- Logado: o botão "Entrar" do header vira o avatar (com "Publicar receita" e "Sair") e, no menu lateral, "Entrar" vira "Sair".
+- `publicar.html` exige login; quem não está logado cai em `acesso.html`. Depois do login/cadastro volta para `publicar.html` (parâmetro `?destino=`).
+- **Página nova do site:** coloque `<script src="js/auth.js"></script>` no `<head>` (antes do `index.js`) e o item no menu lateral.
 
 ## Pendências
 
 - [ ] **Responsividade para celular** em todas as páginas (layout mobile completo, testes em telas pequenas). **Responsável: em aberto**, ainda não foi definido quem vai fazer.
 - [ ] Páginas `receita3.html` (os cards da Home já apontam para elas)
-- [ ] Tela de Contato
 - [ ] Publicar no GitHub Pages e colocar o link no topo deste README
 - [ ] Ajustar formatação e espaçamento no `index.html`, falta também arrumar o design de fundo e adicionar o restante dos elementos.
 

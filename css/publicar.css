@@ -1,0 +1,384 @@
+/* =========================================================
+   PÁGINA: PUBLICAR RECEITA (publicar.html)
+   Só abre para quem está logado (ver js/auth.js).
+   Depende de css/style.css (variáveis e componentes).
+   ========================================================= */
+
+.pagina-publicar main {
+    padding-top: 30px;
+}
+
+/* ---------- Bloco creme (fundo da tela) ---------- */
+.publicar {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 44px 44px;
+    background-color: var(--creme);
+    border-radius: var(--raio-grande);
+}
+
+.publicar__topo {
+    margin-bottom: 26px;
+}
+
+.publicar__topo h1 {
+    color: var(--verde);
+    font-size: clamp(26px, 4vw, 34px);
+    margin-bottom: 8px;
+}
+
+.publicar__topo p {
+    font-size: 15px;
+}
+
+.publicar__form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ---------- Seções (cards brancos) ---------- */
+.publicar__secao {
+    background-color: var(--branco);
+    border-radius: 18px;
+    padding: 28px 30px;
+}
+
+.publicar__secao-titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.publicar__secao-numero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--vinho);
+    color: var(--branco);
+    font-size: 14px;
+}
+
+/* ---------- Campos ---------- */
+.publicar__linha {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+}
+
+.publicar__campo {
+    margin-bottom: 14px;
+}
+
+.publicar__campo label,
+.publicar__rotulo {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.publicar__campo input[type="text"],
+.publicar__campo input[type="number"],
+.publicar__campo select,
+.publicar__campo textarea,
+.ingrediente input,
+.ingrediente select,
+.passo textarea {
+    display: block;
+    width: 100%;
+    background-color: var(--cinza-claro);
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    padding: 12px 14px;
+    font-size: 14px;
+    color: var(--texto);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.publicar__campo textarea,
+.passo textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.publicar__campo input:focus,
+.publicar__campo select:focus,
+.publicar__campo textarea:focus,
+.ingrediente input:focus,
+.ingrediente select:focus,
+.passo textarea:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(36, 82, 45, 0.15);
+}
+
+/* Campo com erro (aria-invalid colocado pelo JS) */
+.publicar__form [aria-invalid="true"] {
+    border-color: #B3261E !important;
+}
+
+.publicar__dica {
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--texto-secundario);
+}
+
+.publicar__rodape-campo {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.publicar__erro {
+    min-height: 16px;
+    font-size: 12px;
+    color: #B3261E;
+    margin-top: 4px;
+}
+
+.publicar__contador {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--texto-secundario);
+    margin-top: 4px;
+}
+
+/* ---------- Upload da foto de capa ----------
+   (o seletor começa com .publicar__campo para ganhar do estilo geral de label) */
+.publicar__campo .upload__area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 28px 16px;
+    background-color: var(--creme);
+    border: 2px dashed var(--creme-escuro);
+    border-radius: var(--raio);
+    color: var(--texto-secundario);
+    text-align: center;
+    font-size: 14px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.publicar__campo .upload__area svg {
+    color: var(--vinho);
+}
+
+.publicar__campo .upload__area strong {
+    color: var(--vinho);
+}
+
+.publicar__campo .upload__area small {
+    font-size: 12px;
+}
+
+.publicar__campo .upload__area:hover,
+.publicar__campo .upload__area.upload__area--arrastando {
+    border-color: var(--verde);
+    background-color: #FBF3E3;
+}
+
+/* O input fica escondido; o contorno aparece na área */
+.upload input:focus-visible + .upload__area {
+    outline: 3px solid var(--vinho);
+    outline-offset: 2px;
+}
+
+.upload__previa {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.upload__previa[hidden] {
+    display: none;
+}
+
+.upload__previa img {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: var(--raio);
+    border: 1px solid var(--borda);
+}
+
+/* ---------- Listas dinâmicas ---------- */
+.ingredientes__cabecalho,
+.ingrediente {
+    display: grid;
+    grid-template-columns: 90px 170px minmax(0, 1fr) 42px;
+    gap: 10px;
+    align-items: center;
+}
+
+.ingredientes__cabecalho {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.ingrediente {
+    margin-bottom: 10px;
+}
+
+.passos {
+    list-style: none;
+}
+
+.passo {
+    margin-bottom: 14px;
+}
+
+.passo__topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.passo__num {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--vinho);
+}
+
+/* Lixeira */
+.btn-lixeira {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: none;
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    color: var(--vinho);
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-lixeira:hover:not(:disabled) {
+    background-color: var(--vinho-claro);
+    border-color: var(--vinho);
+}
+
+.btn-lixeira:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.publicar__adicionar {
+    margin-top: 4px;
+}
+
+/* ---------- Ações finais ---------- */
+.publicar__acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.publicar__acoes .btn {
+    padding: 13px 28px;
+}
+
+/* ---------- Mensagem de sucesso ---------- */
+.publicar__sucesso {
+    background-color: var(--branco);
+    border-radius: 18px;
+    padding: 48px 30px;
+    text-align: center;
+}
+
+.publicar__sucesso[hidden] {
+    display: none;
+}
+
+.publicar__sucesso-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background-color: var(--verde);
+    color: var(--branco);
+}
+
+.publicar__sucesso h2 {
+    color: var(--verde);
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.publicar__sucesso p {
+    color: var(--texto-secundario);
+    margin-bottom: 22px;
+}
+
+/* ---------- Telas menores ----------
+   (a responsividade completa ainda está em aberto, ver README) */
+@media (max-width: 768px) {
+    .publicar {
+        padding: 28px 16px 32px;
+    }
+
+    .publicar__secao {
+        padding: 22px 18px;
+    }
+
+    .publicar__linha {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Ingrediente: quantidade + unidade na 1ª linha, nome embaixo */
+    .ingredientes__cabecalho {
+        display: none;
+    }
+
+    .ingrediente {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 42px;
+        padding-bottom: 14px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid var(--borda);
+    }
+
+    .ingrediente__nome {
+        grid-column: 1 / 3;
+        grid-row: 2;
+    }
+
+    .ingrediente .btn-lixeira {
+        grid-column: 3;
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 600px) {
+    .publicar__acoes {
+        flex-direction: column-reverse;
+    }
+
+    .publicar__acoes .btn {
+        width: 100%;
+    }
+}
