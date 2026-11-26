@@ -62,8 +62,8 @@ Site de receitas italianas desenvolvido para a disciplina **Ferramentas Web e UX
 | Receita 3: Tiramisù | `receita3.html` | _a definir_ | a fazer |
 | Registrar | `registrar.html` | Jeovana Klein | ✅ |
 | Contato | `contato.html` | João Vitor Pereira | ✅ |
-| Acesso (login para publicar) | `acesso.html` | — | ✅ |
-| Publicar receita | `publicar.html` | — | ✅ |
+| Acesso (login para publicar) | `acesso.html` | João Vitor Pereira | ✅ |
+| Publicar receita | `publicar.html` | João Vitor Pereira | ✅ |
 
 ## Login simulado (mock)
 
