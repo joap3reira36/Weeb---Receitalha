@@ -68,8 +68,8 @@ function validar() {
     if (senha === '') {
         mostrarErro(campoSenha, 'Digite sua senha.');
         ok = false;
-    } else if (senha.length < 6) {
-        mostrarErro(campoSenha, 'A senha precisa ter pelo menos 6 caracteres.');
+    } else if (senha.length < 8) {
+        mostrarErro(campoSenha, 'A senha precisa ter pelo menos 8 caracteres.');
         ok = false;
     }
 

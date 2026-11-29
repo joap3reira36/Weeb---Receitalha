@@ -57,3 +57,20 @@ document.querySelectorAll('.filtro-opcoes').forEach(function (grupo) {
         });
     });
 });
+
+/* ---------- BUSCA NO CELULAR ----------
+   No celular a barra de busca fica escondida; a lupa do header
+   mostra/esconde ela embaixo do header. */
+const botaoBuscaMobile = document.querySelector('.btn-busca-mobile');
+const cabecalho = document.querySelector('.site-header');
+
+if (botaoBuscaMobile && cabecalho) {
+    botaoBuscaMobile.addEventListener('click', function () {
+        const aberta = cabecalho.classList.toggle('busca-aberta');
+        botaoBuscaMobile.setAttribute('aria-expanded', String(aberta));
+        botaoBuscaMobile.setAttribute('aria-label', aberta ? 'Fechar pesquisa' : 'Abrir pesquisa');
+        if (aberta) {
+            document.getElementById('busca').focus();
+        }
+    });
+}

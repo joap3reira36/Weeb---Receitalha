@@ -48,6 +48,16 @@
     background-color: var(--vinho);
 }
 
+/* Categoria escolhida (classe colocada pelo js/categorias.js) */
+.categoria-card.categoria-card--ativa {
+    background-color: var(--verde);
+    box-shadow: 0 0 0 3px var(--creme-escuro);
+}
+
+.categoria-card.categoria-card--ativa:hover {
+    background-color: var(--verde-hover);
+}
+
 /* ---------- "Como você quer escolher?" ---------- */
 .escolha {
     margin-top: 60px;
@@ -178,6 +188,45 @@
     background-color: var(--creme-escuro);
     color: var(--texto);
     border-color: #D4C5A7;
+}
+
+/* ---------- Resultados ---------- */
+.resultados {
+    margin-top: 50px;
+    scroll-margin-top: 110px; /* não fica escondido atrás do header fixo */
+}
+
+.resultados__topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.resultados__titulo {
+    font-size: 26px;
+}
+
+.resultados__resumo {
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+
+.resultados__lista {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.resultados__vazio {
+    text-align: center;
+    color: var(--texto-secundario);
+    background-color: var(--cinza-claro);
+    border-radius: var(--raio);
+    padding: 30px 20px;
 }
 
 /* ---------- Responsividade ---------- */

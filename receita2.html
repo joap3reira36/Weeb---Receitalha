@@ -19,6 +19,7 @@
     <script src="js/auth.js"></script>
 
     <script src="js/index.js" defer></script>
+    <script src="js/receita.js" defer></script>
 </head>
 <body>
 
@@ -34,7 +35,8 @@
                     <img src="imagens/receitalha_logo.png" alt="Receitalha - página inicial">
                 </a>
 
-                <form class="busca" role="search" action="#">
+                <!-- A busca leva para Categorias, que filtra as receitas pelo texto (?q=...) -->
+                <form class="busca" role="search" action="categorias.html">
                     <label for="busca" class="sr-only">Pesquisar receitas</label>
                     <input type="search" id="busca" name="q" placeholder="Pesquise aqui...">
                     <button type="submit" aria-label="Pesquisar">
@@ -77,7 +79,7 @@
             <nav class="breadcrumb" aria-label="Você está em">
                 <ol>
                     <li><a href="index.html">Início</a></li>
-                    <li><a href="categorias.html">Pratos principais</a></li>
+                    <li><a href="categorias.html?categoria=massas#resultados">Massas</a></li>
                     <li aria-current="page">Lasanha à bolonhesa</li>
                 </ol>
             </nav>
@@ -89,7 +91,7 @@
                 </div>
 
                 <div class="receita__resumo">
-                    <span class="receita__tag">PRATO PRINCIPAL</span>
+                    <span class="receita__tag">CLÁSSICO ITALIANO</span>
                     <h1>Lasanha à bolonhesa</h1>
                     <p class="receita__descricao">Camadas generosas de massa, molho bolonhesa e queijo derretido: o clássico perfeito para o almoço de domingo em família.</p>
 
@@ -100,8 +102,8 @@
                     </dl>
 
                     <div class="receita__botoes">
-                        <button type="button" class="btn btn-verde">&#9825; Salvar receita</button>
-                        <button type="button" class="btn btn-contorno">Compartilhar</button>
+                        <button type="button" class="btn btn-verde" data-salvar aria-pressed="false">&#9825; Salvar receita</button>
+                        <button type="button" class="btn btn-contorno" data-compartilhar>Compartilhar</button>
                     </div>
                 </div>
             </section>

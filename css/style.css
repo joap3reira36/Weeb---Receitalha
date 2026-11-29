@@ -98,6 +98,11 @@ h4 {
     padding: 0 20px;
 }
 
+/* O atributo hidden sempre esconde, mesmo em elementos com display próprio (ex.: .btn) */
+[hidden] {
+    display: none !important;
+}
+
 /* Esconde visualmente, mas mantém para leitores de tela */
 .sr-only {
     position: absolute;
@@ -498,6 +503,78 @@ body.menu-aberto {
     color: var(--vinho);
 }
 
+/* ---------- CARD DE RECEITA (componente) ----------
+   Usado na Home (destaques) e em Categorias (resultados). */
+.card-receita {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--creme);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-receita:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
+}
+
+.card-receita img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+.card-receita__corpo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 18px 16px 20px;
+    flex: 1;
+}
+
+.card-receita h3 {
+    font-family: var(--fonte-texto);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.card-receita__info {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.card-receita .btn {
+    margin-top: auto;
+    font-size: 12px;
+    padding: 8px 26px;
+}
+
+/* ---------- BOTÃO DE BUSCA DO CELULAR ----------
+   Só aparece em telas pequenas (ver media query abaixo). */
+.btn-busca-mobile {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-left: auto;
+    background: none;
+    border: none;
+    border-radius: 8px;
+    color: var(--texto);
+    cursor: pointer;
+}
+
+.btn-busca-mobile:hover,
+.btn-busca-mobile[aria-expanded="true"] {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
 /* ---------- 11. RESPONSIVIDADE DOS COMPONENTES ---------- */
 @media (max-width: 768px) {
     .site-header {
@@ -513,9 +590,26 @@ body.menu-aberto {
         flex: 0 1 auto;
     }
 
-    /* No celular a busca some do header (fica só o logo) */
+    /* No celular a busca fica escondida; a lupa (.btn-busca-mobile)
+       abre ela logo abaixo do header */
     .busca {
         display: none;
+    }
+
+    .btn-busca-mobile {
+        display: flex;
+    }
+
+    .site-header.busca-aberta .busca {
+        display: flex;
+        position: absolute;
+        top: calc(100% + 24px);
+        left: 14px;
+        right: 14px;
+        background-color: var(--branco);
+        border: 1px solid var(--borda);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        z-index: 55;
     }
 
     .site-header__logo img {

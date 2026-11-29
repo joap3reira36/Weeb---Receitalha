@@ -19,6 +19,7 @@
     <script src="js/auth.js"></script>
 
     <script src="js/index.js" defer></script>
+    <script src="js/categorias.js" defer></script>
 </head>
 <body class="pagina-categorias">
 
@@ -34,7 +35,8 @@
                     <img src="imagens/receitalha_logo.png" alt="Receitalha - página inicial">
                 </a>
 
-                <form class="busca" role="search" action="#">
+                <!-- A busca leva para Categorias, que filtra as receitas pelo texto (?q=...) -->
+                <form class="busca" role="search" action="categorias.html">
                     <label for="busca" class="sr-only">Pesquisar receitas</label>
                     <input type="search" id="busca" name="q" placeholder="Pesquise aqui...">
                     <button type="submit" aria-label="Pesquisar">
@@ -42,6 +44,10 @@
                     </button>
                 </form>
             </div>
+
+            <button class="btn-busca-mobile" type="button" aria-label="Abrir pesquisa" aria-controls="busca" aria-expanded="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
 
             <a href="login.html" class="btn-entrar">
                 <span class="btn-entrar__texto">Entrar</span>
@@ -75,31 +81,31 @@
 
             <ul class="categorias__grade">
                 <li>
-                    <a href="#" class="categoria-card">
+                    <a href="categorias.html?categoria=pizzas#resultados" class="categoria-card" data-categoria="pizzas">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2L2 22h20L12 2z"/><circle cx="12" cy="12" r="1.2"/><circle cx="9" cy="17" r="1.2"/><circle cx="15" cy="17" r="1.2"/></svg>
                         <span>Pizzas</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#" class="categoria-card">
+                    <a href="categorias.html?categoria=entradas#resultados" class="categoria-card" data-categoria="entradas">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
                         <span>Entradas</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#" class="categoria-card">
+                    <a href="categorias.html?categoria=massas#resultados" class="categoria-card" data-categoria="massas">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 13h20"/><path d="M4 13a8 8 0 0 0 16 0"/><path d="M7 13c0-3 2-5 5-5s5 2 5 5"/><path d="M9.5 13c0-1.5 1-2.5 2.5-2.5s2.5 1 2.5 2.5"/></svg>
                         <span>Massas</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#" class="categoria-card">
+                    <a href="categorias.html?categoria=pratos-principais#resultados" class="categoria-card" data-categoria="pratos-principais">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 18h18"/><path d="M4 18a8 8 0 0 1 16 0"/><path d="M12 6v4"/><circle cx="12" cy="5" r="1"/></svg>
                         <span>Pratos principais</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#" class="categoria-card">
+                    <a href="categorias.html?categoria=sobremesas#resultados" class="categoria-card" data-categoria="sobremesas">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 21h16"/><path d="M5 21v-7h14v7"/><path d="M5 14c2 1.5 4 1.5 7 0s5-1.5 7 0"/><path d="M12 10V6"/><circle cx="12" cy="4.5" r="1.5"/></svg>
                         <span>Sobremesas</span>
                     </a>
@@ -129,9 +135,9 @@
                         </div>
                     </div>
                     <div class="filtro-opcoes" role="group" aria-label="Por Tempo">
-                        <button type="button" class="chip" aria-pressed="false">-20 min</button>
-                        <button type="button" class="chip" aria-pressed="false">20 - 40 min</button>
-                        <button type="button" class="chip" aria-pressed="false">40 min +</button>
+                        <button type="button" class="chip" aria-pressed="false" data-filtro="tempo" data-valor="ate20">-20 min</button>
+                        <button type="button" class="chip" aria-pressed="false" data-filtro="tempo" data-valor="20a40">20 - 40 min</button>
+                        <button type="button" class="chip" aria-pressed="false" data-filtro="tempo" data-valor="40mais">40 min +</button>
                     </div>
                 </article>
                 <article class="filtro-card">
@@ -143,9 +149,9 @@
                         </div>
                     </div>
                     <div class="filtro-opcoes" role="group" aria-label="Por Porções">
-                        <button type="button" class="chip" aria-pressed="false">2 porções</button>
-                        <button type="button" class="chip" aria-pressed="false">2 - 6 porções</button>
-                        <button type="button" class="chip" aria-pressed="false">6+ porções</button>
+                        <button type="button" class="chip" aria-pressed="false" data-filtro="porcoes" data-valor="ate2">2 porções</button>
+                        <button type="button" class="chip" aria-pressed="false" data-filtro="porcoes" data-valor="3a6">2 - 6 porções</button>
+                        <button type="button" class="chip" aria-pressed="false" data-filtro="porcoes" data-valor="6mais">6+ porções</button>
                     </div>
                 </article>
                 <article class="filtro-card">
@@ -157,12 +163,27 @@
                         </div>
                     </div>
                     <div class="filtro-opcoes" role="group" aria-label="Dificuldade">
-                        <button type="button" class="chip" aria-pressed="false">Fácil</button>
-                        <button type="button" class="chip" aria-pressed="false">Intermediário</button>
-                        <button type="button" class="chip" aria-pressed="false">Difícil</button>
+                        <button type="button" class="chip" aria-pressed="false" data-filtro="dificuldade" data-valor="facil">Fácil</button>
+                        <button type="button" class="chip" aria-pressed="false" data-filtro="dificuldade" data-valor="medio">Intermediário</button>
+                        <button type="button" class="chip" aria-pressed="false" data-filtro="dificuldade" data-valor="dificil">Difícil</button>
                     </div>
                 </article>
             </div>
+        </section>
+
+        <!-- ===== RESULTADOS (preenchidos pelo js/categorias.js) ===== -->
+        <section class="resultados" id="resultados" aria-labelledby="titulo-resultados">
+            <div class="resultados__topo">
+                <div>
+                    <h2 class="resultados__titulo" id="titulo-resultados">Receitas</h2>
+                    <p class="resultados__resumo" id="resultados-resumo" aria-live="polite"></p>
+                </div>
+                <button type="button" class="btn btn-contorno" id="limpar-filtros" hidden>Limpar filtros</button>
+            </div>
+
+            <ul class="resultados__lista" id="lista-receitas"></ul>
+
+            <p class="resultados__vazio" id="resultados-vazio" hidden>Nenhuma receita encontrada com esses filtros. Tente tirar algum filtro.</p>
         </section>
     </main>
 

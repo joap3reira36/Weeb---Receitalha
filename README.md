@@ -16,27 +16,32 @@ Site de receitas italianas desenvolvido para a disciplina **Ferramentas Web e UX
 
 ```
 ├── index.html            → Home (precisa estar na raiz para o GitHub Pages)
-├── categorias.html
+├── categorias.html       → categorias, filtros e resultados da busca
 ├── receita1.html         → Bruschetta italiana
+├── receita2.html         → Lasanha à bolonhesa
 ├── login.html
 ├── registrar.html
 ├── contato.html
 ├── acesso.html           → "entre para publicar" (quem não está logado cai aqui)
 ├── publicar.html         → formulário de nova receita (só para logados)
 ├── css/
-│   ├── style.css         → global: variáveis, header, menu lateral, footer, botões
+│   ├── style.css         → global: variáveis, header, busca, menu lateral, card de receita, footer, botões
 │   ├── home.css          → só da Home
 │   ├── categorias.css    → só da página de categorias
-│   ├── conta.css         → telas de conta (login; pode ser usado no registrar)
+│   ├── conta.css         → só da tela de login
+│   ├── registrar.css     → só da tela de criar conta
 │   ├── contato.css       → só da página de contato
 │   ├── acesso.css        → só da tela de acesso
 │   ├── publicar.css      → só da tela de publicar receita
 │   └── receita.css       → modelo usado por todas as receitas
 ├── js/
-│   ├── index.js          → global: menu lateral e filtros
-│   ├── login.js          → validação do login, mostrar senha, "lembrar de mim"
-│   ├── contato.js        → validação do formulário de contato
 │   ├── auth.js           → login simulado em TODAS as páginas (avatar no header, proteção de páginas)
+│   ├── index.js          → global: menu lateral, chips de filtro e busca no celular
+│   ├── categorias.js     → lista de receitas, filtros por categoria/tempo/porções/dificuldade e busca
+│   ├── receita.js        → "Salvar receita" (favoritos) e "Compartilhar" nas páginas de receita
+│   ├── login.js          → validação do login, mostrar senha, "lembrar de mim"
+│   ├── registrar.js      → validação do cadastro
+│   ├── contato.js        → validação do formulário de contato
 │   └── publicar.js       → listas dinâmicas, prévia da foto e validação da receita
 └── imagens/
 ```
@@ -53,14 +58,14 @@ Site de receitas italianas desenvolvido para a disciplina **Ferramentas Web e UX
 
 | Tela | Arquivo | Responsável | Status |
 |---|---|---|---|
-| Home | `index.html` | João Alexandre de Moura | PARCIAL ⚠️ |
+| Home | `index.html` | João Alexandre de Moura | ✅ |
 | Menu lateral | (em todas as páginas) | — | ✅ |
 | Categorias | `categorias.html` | João Alexandre de Moura | ✅ |
 | Login | `login.html` | João Alexandre de Moura | ✅ |
-| Receita 1: Bruschetta | `receita1.html` | _a definir_ | ✅ |
-| Receita 2: Lasanha | `receita2.html` | Jeovana Klein | ✅ |
-| Receita 3: Tiramisù | `receita3.html` | _a definir_ | a fazer |
-| Registrar | `registrar.html` | Jeovana Klein | ✅ |
+| Receita 1: Bruschetta | `receita1.html` | Thamires | ✅ |
+| Receita 2: Lasanha | `receita2.html` | Jeovana Karine Klein | ✅ |
+| Receita 3: Tiramisù | `receita3.html` | Thamires | a fazer |
+| Registrar | `registrar.html` | Jeovana Karine Klein | ✅ |
 | Contato | `contato.html` | João Vitor Pereira | ✅ |
 | Acesso (login para publicar) | `acesso.html` | João Vitor Pereira | ✅ |
 | Publicar receita | `publicar.html` | João Vitor Pereira | ✅ |
@@ -74,12 +79,19 @@ Não existe servidor. O `js/auth.js` guarda o usuário no `localStorage` (chave 
 - `publicar.html` exige login; quem não está logado cai em `acesso.html`. Depois do login/cadastro volta para `publicar.html` (parâmetro `?destino=`).
 - **Página nova do site:** coloque `<script src="js/auth.js"></script>` no `<head>` (antes do `index.js`) e o item no menu lateral.
 
+## Funcionalidades em JavaScript
+
+- **Busca:** a busca do header (em todas as páginas) leva para `categorias.html?q=...`, que mostra as receitas com aquele texto. No celular, a barra abre pela lupa do header.
+- **Categorias e filtros:** clicar numa categoria ou nos chips (tempo, porções, dificuldade) filtra as receitas na própria página. Os links `categorias.html?categoria=massas` (e as outras categorias) já abrem filtrados.
+- **Receita nova:** além de criar o `receitaN.html`, adicione a receita na lista `RECEITAS` do `js/categorias.js` para ela aparecer nos filtros e na busca.
+- **Salvar receita / Compartilhar:** nas receitas, "Salvar" marca como favorita (fica guardado no navegador) e "Compartilhar" abre o compartilhar do celular ou copia o link. Página de receita nova: coloque `data-salvar` e `data-compartilhar` nos botões e carregue o `js/receita.js`.
+- **Senha:** Login e Registrar exigem no mínimo **8 caracteres**.
+
 ## Pendências
 
 - [ ] **Responsividade para celular** em todas as páginas (layout mobile completo, testes em telas pequenas). **Responsável: em aberto**, ainda não foi definido quem vai fazer.
-- [ ] Páginas `receita3.html` (os cards da Home já apontam para elas)
+- [ ] Página `receita3.html` (Tiramisù). O card da Home e os resultados de Categorias já apontam para ela.
 - [ ] Publicar no GitHub Pages e colocar o link no topo deste README
-- [ ] Ajustar formatação e espaçamento no `index.html`, falta também arrumar o design de fundo e adicionar o restante dos elementos.
 
 ## Como rodar
 
@@ -88,4 +100,6 @@ Abra o `index.html` no navegador, ou use a extensão **Live Server** do VS Code.
 ## Integrantes
 
 - **João Alexandre de Moura**: Home (`index.html`), Categorias (`categorias.html`) e Login (`login.html`)
-- **Jeovana Karine Klein**: receita2 (`receita2.html`), registrar (`registrar.html`,`registrar.css`,`registrar.js`) 
+- **Jeovana Karine Klein**: Receita 2 (`receita2.html`) e Registrar (`registrar.html`, `registrar.css`, `registrar.js`)
+- **Thamires**: Receita 1 (`receita1.html`) e Receita 3 (`receita3.html`)
+- **João Vitor Pereira**: Contato (`contato.html`), Acesso (`acesso.html`) e Publicar receita (`publicar.html`)

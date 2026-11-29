@@ -47,55 +47,8 @@
     gap: 30px;
 }
 
-/* Card de receita (pode ser reaproveitado em outras páginas) */
-.card-receita {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    background-color: var(--creme);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.card-receita:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
-}
-
-.card-receita img {
-    width: 100%;
-    height: 140px;
-    object-fit: cover;
-}
-
-.card-receita__corpo {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    padding: 18px 16px 20px;
-    flex: 1;
-}
-
-.card-receita h3 {
-    font-family: var(--fonte-texto);
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.card-receita__info {
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 14px;
-}
-
-.card-receita .btn {
-    margin-top: auto;
-    font-size: 12px;
-    padding: 8px 26px;
-}
+/* O card de receita (.card-receita) fica no style.css,
+   porque também é usado na página de Categorias. */
 
 /* ---------- Ajustes básicos para telas menores ----------
    (a responsividade completa ainda está em aberto, ver README) */
