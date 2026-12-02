@@ -2,8 +2,8 @@
 
 Site de receitas italianas desenvolvido para a disciplina **Ferramentas Web e UX (N3)**, a partir do protótipo de alta fidelidade feito no Figma na N1.
 
+- **Site publicado (GitHub Pages):** [Acessar o Receitalha](https://joap3reira36.github.io/Weeb---Receitalha/)
 - **Protótipo (Figma):** https://www.figma.com/design/qGYCgl5iG6pI11yt47SqT5/Receitalha---N1-UI
-- **Site publicado (GitHub Pages):** _adicionar o link quando publicar_
 
 ## Tecnologias
 
@@ -91,7 +91,6 @@ Não existe servidor. O `js/auth.js` guarda o usuário no `localStorage` (chave 
 
 - [ ] **Responsividade para celular** em todas as páginas (layout mobile completo, testes em telas pequenas). **Responsável: em aberto**, ainda não foi definido quem vai fazer.
 - [ ] Página `receita3.html` (Tiramisù). O card da Home e os resultados de Categorias já apontam para ela.
-- [ ] Publicar no GitHub Pages e colocar o link no topo deste README
 
 ## Como rodar
 
