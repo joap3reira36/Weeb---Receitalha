@@ -60,14 +60,14 @@ Site de receitas italianas desenvolvido para a disciplina **Ferramentas Web e UX
 |---|---|---|---|
 | Home | `index.html` | João Alexandre de Moura | ✅ |
 | Menu lateral | (em todas as páginas) | — | ✅ |
-| Categorias | `categorias.html` | João Alexandre de Moura | ✅ |
+| Categorias | `categorias.html` | Vinicius | ✅ |
 | Login | `login.html` | João Alexandre de Moura | ✅ |
 | Receita 1: Bruschetta | `receita1.html` | Thamires | ✅ |
 | Receita 2: Lasanha | `receita2.html` | Jeovana Karine Klein | ✅ |
 | Receita 3: Tiramisù | `receita3.html` | Thamires | ✅ |
 | Registrar | `registrar.html` | Jeovana Karine Klein | ✅ |
-| Contato | `contato.html` | João Vitor Pereira | ✅ |
-| Acesso (login para publicar) | `acesso.html` | João Vitor Pereira | ✅ |
+| Contato | `contato.html` | Vitor Francener | ✅ |
+| Acesso (login para publicar) | `acesso.html` | Vitor Francener | ✅ |
 | Publicar receita | `publicar.html` | João Vitor Pereira | ✅ |
 
 ## Login simulado (mock)
