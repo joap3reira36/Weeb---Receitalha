@@ -64,7 +64,7 @@ Site de receitas italianas desenvolvido para a disciplina **Ferramentas Web e UX
 | Login | `login.html` | João Alexandre de Moura | ✅ |
 | Receita 1: Bruschetta | `receita1.html` | Thamires | ✅ |
 | Receita 2: Lasanha | `receita2.html` | Jeovana Karine Klein | ✅ |
-| Receita 3: Tiramisù | `receita3.html` | Thamires | a fazer |
+| Receita 3: Tiramisù | `receita3.html` | Thamires | ✅ |
 | Registrar | `registrar.html` | Jeovana Karine Klein | ✅ |
 | Contato | `contato.html` | João Vitor Pereira | ✅ |
 | Acesso (login para publicar) | `acesso.html` | João Vitor Pereira | ✅ |
@@ -87,10 +87,14 @@ Não existe servidor. O `js/auth.js` guarda o usuário no `localStorage` (chave 
 - **Salvar receita / Compartilhar:** nas receitas, "Salvar" marca como favorita (fica guardado no navegador) e "Compartilhar" abre o compartilhar do celular ou copia o link. Página de receita nova: coloque `data-salvar` e `data-compartilhar` nos botões e carregue o `js/receita.js`.
 - **Senha:** Login e Registrar exigem no mínimo **8 caracteres**.
 
-## Pendências
+## Responsividade
 
-- [ ] **Responsividade para celular** em todas as páginas (layout mobile completo, testes em telas pequenas). **Responsável: em aberto**, ainda não foi definido quem vai fazer.
-- [ ] Página `receita3.html` (Tiramisù). O card da Home e os resultados de Categorias já apontam para ela.
+Todas as páginas foram testadas em 320, 375, 414, 768 e 1024 px de largura: nenhuma rola para o lado e tudo continua legível.
+
+- **Até 768 px (celular):** o conteúdo vira uma coluna só; a busca do header abre pela lupa; categorias em 2 colunas (a última ocupa a linha toda); login e cadastro mostram o formulário primeiro.
+- **Até 400 px (celular pequeno):** margens menores nas receitas e botões ocupando a largura.
+- **Toque:** os chips de filtro têm pelo menos 36 px de altura, e nenhum texto fica abaixo de 11 px.
+- Para testar: no navegador, `F12` e depois o ícone de celular (`Ctrl` + `Shift` + `M`).
 
 ## Como rodar
 

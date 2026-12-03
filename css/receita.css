@@ -69,7 +69,7 @@
     color: var(--vinho);
     padding: 6px 14px;
     border-radius: var(--raio-pilula);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.5px;
 }
@@ -99,7 +99,7 @@
 }
 
 .receita__detalhes dt {
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
     color: var(--vinho);
 }
@@ -149,7 +149,7 @@
 }
 
 .receita-card__selo {
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     color: var(--vinho);
     white-space: nowrap;
@@ -253,8 +253,52 @@
         font-size: 27px;
     }
 
-    .receita__detalhes,
+    /* Tempo, nível e rende sempre lado a lado, em 3 colunas iguais */
+    .receita__detalhes {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .receita__detalhes div {
+        min-width: 0;
+        padding: 8px 10px;
+    }
+
     .receita__botoes {
         flex-wrap: wrap;
+    }
+
+    /* Título do card e selo: o selo desce para a linha de baixo se não couber */
+    .receita-card__titulo {
+        flex-wrap: wrap;
+        row-gap: 6px;
+    }
+
+    .receita-card {
+        padding: 20px;
+    }
+}
+
+/* Celulares pequenos */
+@media (max-width: 400px) {
+    .receita {
+        margin: 10px;
+        padding: 14px;
+    }
+
+    .receita__resumo {
+        padding: 16px;
+    }
+
+    .receita__resumo h1 {
+        font-size: 24px;
+    }
+
+    .receita__botoes .btn {
+        flex: 1;
+    }
+
+    .receita-card {
+        padding: 16px;
     }
 }

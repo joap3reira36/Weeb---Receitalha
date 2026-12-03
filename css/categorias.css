@@ -245,7 +245,7 @@
 
     .chip {
         min-width: 0;
-        padding: 6px 4px;
+        padding: 8px 4px;
         font-size: 11px;
     }
 }
@@ -256,7 +256,7 @@
     }
 
     .chip {
-        font-size: 10px;
+        font-size: 10.5px;
     }
 }
 
@@ -269,6 +269,16 @@
     .categoria-card {
         height: 100px;
         font-size: 12px;
+    }
+
+    /* Com 5 categorias em 2 colunas, a última ocupa a linha inteira */
+    .categorias__grade li:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    /* Chips com altura boa para tocar com o dedo */
+    .chip {
+        min-height: 36px;
     }
 
     .escolha__topo {
