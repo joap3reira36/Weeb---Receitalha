@@ -102,7 +102,9 @@ Abra o `index.html` no navegador, ou use a extensão **Live Server** do VS Code.
 
 ## Integrantes
 
-- **João Alexandre de Moura**: Home (`index.html`), Categorias (`categorias.html`) e Login (`login.html`)
+- **João Alexandre de Moura**: Home (`index.html`) e Login (`login.html`)
 - **Jeovana Karine Klein**: Receita 2 (`receita2.html`) e Registrar (`registrar.html`, `registrar.css`, `registrar.js`)
 - **Thamires**: Receita 1 (`receita1.html`) e Receita 3 (`receita3.html`)
-- **João Vitor Pereira**: Contato (`contato.html`), Acesso (`acesso.html`) e Publicar receita (`publicar.html`)
+- **João Vitor Pereira**: Publicar receita (`publicar.html`)
+- **Vitor Francener **: Contato (`contato.html`), Acesso (`acesso.html`)
+- **Vinicius**: Categorias (`categorias.html`)
